@@ -1,0 +1,1699 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0}</style></head><body><title>متابعة أقسام CPD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+/* Layout: a CPD command deck. Charcoal 70%, green 25%, pale lime 5%. Everything leans at the logo's 14 degrees. */
+:root {
+  color-scheme: dark;
+  --bg: #303030; --surface: #3a3a3a; --sunken: #262626; --line: #525252;
+  --fg: #ffffff; --muted: #c4c4c4; --accent: #97bb51; --accent-fg: #303030; --accent-soft: #454f35; --lime: #e7ffae;
+  --good: #97bb51; --good-soft: #97bb51; --warn: #f0c070; --warn-soft: #4a3f28; --bad: #ff9c85; --bad-soft: #553730;
+  --heat-1: #4a5636; --heat-2: #6e8840; --heat-3: #97bb51; --heat-4: #e7ffae;
+  --slant: -14deg; --unslant: 14deg;
+  --display: "ITF Somaya Arabic", "Avenir", "Avenir Next", "Nunito Sans", "Almarai", Tahoma, sans-serif;
+  --body: "ITF Somaya Arabic", "Avenir", "Avenir Next", "Nunito Sans", "Almarai", Tahoma, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.7 var(--body); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-block: 16px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.35; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--lime); }
+h2 { font-size: 20px; font-weight: 800; color: var(--lime); border-inline-start: 2px solid var(--lime); padding-inline-start: 12px; }
+h3 { font-size: 16px; font-weight: 700; color: var(--accent); }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+.runner { display: flex; flex-wrap: wrap; gap: 2px 28px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+.logo { display: block; width: 184px; max-width: 100%; aspect-ratio: 411.656 / 122.27; margin: 8px; margin-inline-start: auto; flex: none; }
+.live { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.live i { width: 8px; height: 8px; background: var(--accent); transform: skewX(var(--slant)); animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { background: var(--lime); } }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; padding-inline: 6px; }
+.tab { background: var(--surface); border: 0; padding: 0; transform: skewX(var(--slant)); color: var(--fg); font-weight: 700; transition: background .15s, color .15s; }
+.tab > span { display: block; padding: 9px 20px; transform: skewX(var(--unslant)); }
+.tab:hover { background: var(--line); }
+.tab[aria-current="page"] { background: var(--accent); color: var(--accent-fg); }
+.notice { background: var(--accent-soft); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.notice.warn { background: var(--warn-soft); color: var(--warn); }
+
+.btn { background: transparent; border: 1px solid var(--line); padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--fg); transition: border-color .15s, background .15s; }
+.btn:hover:not(:disabled) { border-color: var(--lime); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); padding: 9px 18px; font-size: 14px; }
+.btn.primary:hover:not(:disabled) { background: var(--lime); border-color: var(--lime); }
+.btn.danger { color: var(--bad); border-color: var(--bad); }
+input[type=text], input[type=email], input[type=tel], input[type=date], select { background: var(--sunken); border: 1px solid var(--line); padding: 8px 10px; min-width: 0; color: var(--fg); }
+input::placeholder { color: #a8a8a8; }
+.field { display: grid; gap: 3px; font-size: 13px; color: var(--muted); min-width: 0; }
+.field input, .field select { font-size: 15px; width: 100%; }
+
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 24px; align-items: center; min-height: 250px; }
+.hero-text { display: grid; gap: 16px; min-width: 0; }
+.hero-title { font: 800 clamp(34px, 6vw, 62px)/1.2 var(--display); color: var(--lime); margin: 0; }
+.art { width: 100%; max-height: 270px; overflow: visible; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } .art { display: none; } }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-inline: 6px; }
+.tile { display: block; width: 100%; border: 0; background: var(--surface); color: var(--fg); text-align: start; transform: skewX(var(--slant)); padding: 0; transition: background .15s; }
+.tile > .in { display: block; transform: skewX(var(--unslant)); padding: 12px 18px; }
+.tile:hover { background: var(--line); }
+.tile[aria-current="true"] { outline: 2px solid var(--lime); outline-offset: 2px; }
+.summary b { display: block; font: 800 clamp(30px, 4.4vw, 46px)/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.summary .lbl { display: block; color: var(--muted); font-size: 13px; }
+.summary .lead { background: var(--accent); color: var(--accent-fg); }
+.summary .lead:hover { background: var(--lime); }
+.summary .lead .lbl { color: var(--accent-fg); font-weight: 700; }
+.stat-group { display: grid; gap: 10px; }
+.stat-group-head { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
+.stat-item { background: var(--surface); padding: 14px 18px; display: grid; gap: 10px; min-width: 0; }
+.stat-item-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.stat-item-title { font: 800 16px/1.5 var(--display); overflow-wrap: anywhere; }
+.stat-reason { background: var(--bad-soft); color: var(--bad); padding: 6px 10px; font-size: 14px; }
+.stat-note { background: var(--accent-soft); padding: 6px 10px; font-size: 14px; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px 18px; margin: 0; }
+.facts > div { min-width: 0; }
+.facts dt { font-size: 12px; color: var(--accent); font-weight: 700; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.person-link { background: none; border: 0; padding: 0; font-weight: 800; color: var(--lime); text-decoration: underline; text-underline-offset: 3px; text-align: start; }
+.summary .hot b { color: var(--bad); }
+@media (max-width: 560px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+section { display: grid; gap: 12px; min-width: 0; }
+.section-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+.attention { background: var(--sunken); }
+.attention li { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; border-top: 1px solid var(--bg); }
+.attention li:first-child { border-top: 0; }
+
+.pulse-scroll { overflow-x: auto; padding-block: 3px; }
+.pulse { display: grid; grid-template-columns: minmax(84px, 1.6fr) repeat(10, minmax(30px, 1fr)) 52px; gap: 5px 6px; align-items: center; padding-inline: 8px; min-width: 500px; }
+.pulse .head { font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; align-self: end; }
+.pulse .head.now { color: var(--lime); font-weight: 700; }
+.pulse .who { background: none; border: 0; padding: 0; text-align: start; font-weight: 700; overflow-wrap: anywhere; line-height: 1.3; }
+.pulse .who:hover { color: var(--lime); }
+.pulse .total { text-align: center; font-weight: 800; color: var(--lime); font-variant-numeric: tabular-nums; }
+.cell { display: block; transform: skewX(var(--slant)); background: var(--sunken); height: 34px; }
+.cell > span { display: block; transform: skewX(var(--unslant)); text-align: center; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cell.l1 { background: var(--heat-1); } .cell.l2 { background: var(--heat-2); } .cell.l3 { background: var(--heat-3); } .cell.l4 { background: var(--heat-4); }
+.cell.l1 > span, .cell.l2 > span { color: #fff; } .cell.l3 > span, .cell.l4 > span { color: var(--accent-fg); }
+.cell.today { outline: 2px solid var(--lime); outline-offset: 1px; }
+.heat-key { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); }
+.heat-key i { width: 18px; height: 10px; transform: skewX(var(--slant)); }
+
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.card { position: relative; background: var(--surface); padding: 16px 18px; display: grid; gap: 12px; align-content: start; cursor: pointer; min-width: 0; transition: transform .18s ease; }
+.card::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--accent); transform: translate(0, 0); opacity: 0; transition: transform .18s ease, opacity .18s ease; pointer-events: none; }
+.card:hover { transform: translate(4px, 4px); }
+.card:hover::after { opacity: 1; transform: translate(-9px, -9px); }
+.dept-card { border: 0; text-align: start; color: var(--fg); width: 100%; }
+.dept-name { font: 800 21px/1.35 var(--display); color: var(--lime); }
+.dept-go { color: var(--accent); font-weight: 700; font-size: 14px; }
+.report-filter { max-width: 280px; }
+.card-head { display: flex; gap: 10px; justify-content: space-between; align-items: start; }
+.id { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.mark { flex: none; width: 40px; height: 40px; background: var(--accent); color: var(--accent-fg); transform: skewX(var(--slant)); margin-inline: 5px; }
+.mark > span { display: block; transform: skewX(var(--unslant)); text-align: center; font: 800 20px/40px var(--display); }
+.name { background: none; border: 0; padding: 0; font: 800 16px/1.4 var(--display); text-align: start; display: block; }
+.focus, .queue { display: grid; gap: 8px; padding: 10px 12px; }
+.focus { background: var(--accent-soft); border-inline-start: 4px solid var(--accent); }
+.focus.idle { background: var(--sunken); border-inline-start-color: var(--line); }
+.queue { background: var(--sunken); }
+.box-head { display: flex; align-items: center; gap: 8px; font: 800 14px/1.4 var(--display); color: var(--lime); }
+.box-head .count { background: var(--accent); color: var(--accent-fg); font-size: 12px; line-height: 20px; padding-inline: 7px; }
+.box-head .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); animation: blink 1.6s ease-in-out infinite; }
+.focus.idle .box-head, .queue .box-head { color: var(--muted); font-size: 13px; }
+.queue .box-head .count { background: var(--line); color: var(--fg); }
+@keyframes blink { 50% { opacity: .25; } }
+.focus-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.focus-list li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.focus-list .val { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+.focus-list .due { font-size: 12px; color: var(--muted); }
+.queue .mini li { font-size: 14px; }
+.progress { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.progress .num { text-align: end; color: var(--fg); font-weight: 700; }
+.tally { display: flex; flex-wrap: wrap; gap: 3px; padding-inline: 3px; min-height: 12px; }
+.tally i { width: 13px; height: 12px; background: var(--sunken); transform: skewX(var(--slant)); }
+.tally i.on { background: var(--accent); }
+.meter { height: 10px; background: var(--sunken); transform: skewX(var(--slant)); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--accent); }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding-inline: 4px; }
+.day { display: block; background: var(--sunken); color: var(--muted); transform: skewX(var(--slant)); }
+.day > span { display: block; transform: skewX(var(--unslant)); text-align: center; font-size: 12px; line-height: 24px; }
+.day.has { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.day.today { outline: 2px solid var(--lime); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { display: inline-block; font-size: 12px; line-height: 20px; padding-inline: 8px; font-weight: 700; white-space: nowrap; }
+.p-done { background: var(--accent); color: var(--accent-fg); }
+.p-doing { background: transparent; color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); }
+.p-todo { background: var(--sunken); color: var(--muted); }
+.p-blocked, .p-late { background: var(--bad-soft); color: var(--bad); }
+.p-stale { background: var(--warn-soft); color: var(--warn); }
+.tag { font-size: 12px; color: var(--muted); }
+
+.panel { background: var(--surface); padding: 16px 18px; display: grid; gap: 12px; min-width: 0; }
+.panel > summary { cursor: pointer; color: var(--lime); font-family: var(--display); }
+.tasks li.task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; padding-block: 10px; border-top: 1px solid var(--line); align-items: start; }
+.tasks li.task:first-child { border-top: 0; }
+.check { width: 24px; height: 22px; border: 2px solid var(--muted); background: transparent; padding: 0; margin-top: 2px; line-height: 16px; font-size: 12px; color: transparent; transform: skewX(var(--slant)); }
+button.check:hover { border-color: var(--lime); }
+.task.s-done .check { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.task.s-done .t-title { color: var(--muted); }
+.t-title { font-weight: 700; overflow-wrap: anywhere; }
+.t-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 3px; }
+.t-note { font-size: 13px; color: var(--bad); }
+.t-details { font-size: 13px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.t-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+@media (max-width: 560px) { .tasks li.task { grid-template-columns: auto minmax(0, 1fr); } .t-actions { grid-column: 2; justify-content: flex-start; } }
+.task.rv-on .check { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.task.rv-on .t-title { color: var(--muted); }
+.rv-prog { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 3.5em; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.rv-prog .num { text-align: end; color: var(--fg); font-weight: 700; }
+.rv-prog.full .num { color: var(--lime); }
+.rv-dept { border-inline-start: 4px solid var(--line); }
+.rv-dept.full { border-inline-start-color: var(--accent); }
+.dl-row { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.btn.dl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.btn.dl svg { flex: none; color: var(--lime); }
+
+/* Downloadable report: a white A4 sheet rendered off screen, then turned into a PDF. */
+.rp-host { position: fixed; left: -10000px; top: 0; width: 794px; }
+.rp { width: 794px; background: #ffffff; color: #262626; font: 400 13px/1.65 Tahoma, "Segoe UI", "Geeza Pro", Arial, sans-serif; padding-bottom: 24px; }
+.rp * { font-family: inherit; }
+.rp-top { background: #303030; color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 22px 36px; }
+.rp-top svg { width: 160px; height: 48px; }
+.rp-co { font-weight: 800; font-size: 15px; }
+.rp-sub { color: #E7FFAE; font-size: 12px; }
+.rp-band { background: #97BB51; color: #303030; padding: 14px 36px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rp .rp-band h1 { font-size: 22px; font-weight: 800; line-height: 1.3; color: #303030; margin: 0; }
+.rp-band span { font-weight: 700; }
+.rp-body { padding: 4px 36px 0; }
+.rp h2 { font-size: 15px; font-weight: 800; line-height: 1.4; color: #303030; border: 0; border-inline-start: 4px solid #97BB51; padding: 0 8px; margin: 20px 0 8px; }
+.rp table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.6; color: #262626; }
+.rp th { background: #F1F5E8; color: #303030; font-weight: 800; text-align: start; padding: 6px 8px; border: 1px solid #D9DECF; }
+.rp td { padding: 6px 8px; border: 1px solid #E3E6DC; vertical-align: top; }
+.rp tr { page-break-inside: avoid; }
+.rp .rp-meta th { width: 17%; }
+.rp .rp-meta td { width: 33%; }
+.rp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+.rp-kpi { border: 1px solid #D9DECF; padding: 10px 6px; text-align: center; font-size: 12px; color: #555555; }
+.rp-kpi b { display: block; font-size: 24px; font-weight: 800; line-height: 1.2; color: #303030; }
+.rp-kpi.lead { background: #303030; color: #E7FFAE; border-color: #303030; }
+.rp-kpi.lead b { color: #ffffff; }
+.rp-kpi.hot b { color: #B3261E; }
+.rp-ok { color: #4E7A12; font-weight: 700; white-space: nowrap; }
+.rp-bad { color: #B3261E; font-weight: 700; }
+.rp-nw { white-space: nowrap; }
+.rp-muted { color: #7A7A7A; }
+.rp-none { color: #7A7A7A; border: 1px dashed #D9DECF; padding: 8px 10px; }
+.rp-notes { border: 1px solid #D9DECF; min-height: 80px; padding: 8px 10px; }
+.rp-sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.rp-sign div { border-top: 1px solid #303030; padding-top: 6px; text-align: center; font-size: 12px; }
+.rp-summary { background: #F6F8F1; border-inline-start: 4px solid #97BB51; padding: 10px 14px; }
+.rp-summary p { margin: 0 0 4px; }
+.rp-chart { border: 1px solid #E3E6DC; padding: 14px 16px; }
+.rp-bars { display: grid; gap: 12px; }
+.rp-bar { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+.rp-bar-l { font-weight: 700; }
+.rp-bar-t { position: relative; height: 18px; background: #F1F5E8; }
+.rp-bar-t i { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; background: #97BB51; }
+.rp-bar-t b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #303030; }
+.rp-bar-v { font-weight: 800; text-align: end; white-space: nowrap; }
+.rp-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: end; }
+.rp-col { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: 12px; }
+.rp-col-v { font-weight: 800; font-size: 15px; }
+.rp-col-b { width: 56%; height: 110px; background: #F1F5E8; display: flex; align-items: flex-end; }
+.rp-col-b i { display: block; width: 100%; background: #97BB51; }
+.rp-stack { display: flex; height: 20px; background: #F1F5E8; }
+.rp-stack i { display: block; height: 100%; }
+.rp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; }
+.rp-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; vertical-align: middle; }
+.rp-cap { font-size: 11px; color: #7A7A7A; margin-top: 10px; }
+.rp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rp-foot { margin: 24px 36px 0; padding-top: 8px; border-top: 1px solid #D9DECF; font-size: 10px; color: #7A7A7A; display: flex; justify-content: space-between; gap: 12px; }
+.rv-top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+.inline-form { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.inline-form input { flex: 1 1 200px; }
+.add { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; background: var(--accent); color: var(--accent-fg); padding: 14px; }
+.add .field { color: var(--accent-fg); font-weight: 700; }
+.add .btn.primary { background: var(--accent-fg); color: var(--lime); border-color: var(--accent-fg); }
+@media (max-width: 680px) { .add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .add .wide { grid-column: 1 / -1; } }
+.two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.nav strong { font: 800 20px/1.4 var(--display); color: var(--lime); }
+.rows { background: var(--surface); }
+.rows > details { border-top: 1px solid var(--bg); }
+.rows > details:first-child { border-top: 0; }
+.row { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(130px, 1.2fr) minmax(90px, 1.4fr) minmax(0, 2.4fr); gap: 8px 18px; padding: 14px 18px; align-items: center; }
+.row::-webkit-details-marker { display: none; }
+.row:hover { background: #444444; }
+.row .who strong { font: 800 15px/1.4 var(--display); display: block; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.stat { display: grid; font-size: 12px; color: var(--muted); }
+.stat b { font-size: 18px; color: var(--fg); font-weight: 800; font-variant-numeric: tabular-nums; }
+.stat.hot b { color: var(--bad); }
+.bar { display: flex; align-items: center; gap: 10px; }
+.bar .track { flex: 1; min-width: 0; padding-inline: 4px; }
+.bar .fill { height: 16px; background: var(--accent); transform: skewX(var(--slant)); }
+.bar .num { font: 800 18px/1 var(--display); color: var(--lime); }
+@media (max-width: 680px) { .row { grid-template-columns: minmax(0, 1fr); } }
+.detail { padding: 4px 18px 18px; display: grid; gap: 12px; }
+.mini li { padding-block: 3px; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; overflow-wrap: anywhere; }
+.team-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between; padding-block: 12px; border-top: 1px solid var(--line); }
+.team-row:first-child { border-top: 0; }
+a.btn { display: inline-block; text-decoration: none; color: var(--fg); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; align-items: end; }
+.form-grid .wide { grid-column: 1 / -1; }
+.contact-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; width: 100%; }
+@media (max-width: 560px) { .contact-form { grid-template-columns: minmax(0, 1fr); } }
+.sent-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-block: 10px; border-top: 1px solid var(--line); }
+.sent-row:first-child { border-top: 0; }
+.empty { padding: 28px 16px; text-align: center; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
+.foot { margin-top: 18px; height: 92px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-block-end: 12px; font-size: 12px; color: var(--muted); background-repeat: repeat-x; background-position: left top; background-size: 180px 74px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 148'%3E%3Cg fill='none' stroke='%23e7ffae' stroke-opacity='.22' stroke-width='2'%3E%3Cpath d='M19 1H180L142 148H64L83 75H0Z'/%3E%3Cpath d='M199 1H360L322 148H244L263 75H180Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.foot span { background: var(--bg); padding-inline: 6px; }
+#toast { position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 480px; margin-inline: auto; background: var(--lime); color: var(--accent-fg); font-weight: 700; padding: 10px 14px; text-align: center; z-index: 20; }
+
+.enter .art { animation: glide .7s cubic-bezier(.2, .8, .2, 1) both; }
+.enter .summary > .tile { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+.enter .summary > .tile:nth-child(2) { animation-delay: .06s; } .enter .summary > .tile:nth-child(3) { animation-delay: .12s; } .enter .summary > .tile:nth-child(4) { animation-delay: .18s; }
+.enter .cell.l1, .enter .cell.l2, .enter .cell.l3, .enter .cell.l4 { animation: pop .45s .15s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes glide { from { transform: translateX(-48px); } to { transform: none; } }
+@keyframes rise { from { transform: skewX(var(--slant)) translateY(12px); } to { transform: skewX(var(--slant)); } }
+@keyframes pop { from { transform: skewX(var(--slant)) scale(.8); } to { transform: skewX(var(--slant)); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="cpd-logo" viewBox="274.172 208.865 411.656 122.27"><path fill="#ffffff" d="M304.828 250.794L300.299 271.758L399.841 271.758L395.321 292.723L274.172 292.723L278.692 271.758L283.221 250.794L287.74 229.83C290.383 217.597 301.202 208.865 313.717 208.865L413.418 208.865L408.889 229.83L318.98 229.83C313.36 229.83 308.502 233.752 307.317 239.246ZM510.214 250.794L441.769 250.794L446.298 229.83L524.371 229.83L521.875 241.383C520.689 246.875 515.832 250.794 510.214 250.794M429.221 208.865L424.692 229.83L420.162 250.794L415.633 271.758L411.113 292.723L432.721 292.723L437.24 271.758L515.472 271.758C527.987 271.758 538.807 263.027 541.449 250.794L541.449 250.794L545.978 229.83L550.507 208.865ZM674.278 262.354L672.24 271.758L672.24 271.758C669.604 283.99 658.788 292.723 646.276 292.723L548.194 292.723L552.714 271.758L557.243 250.794L561.772 229.829L566.301 208.865L637.61 208.865L633.081 229.829L583.379 229.829L578.85 250.794L578.316 253.256L576.358 262.354L574.321 271.758L641.01 271.758C646.627 271.758 651.481 267.842 652.671 262.354L652.671 262.354ZM289.541 316.043L288.267 316.968C287.517 315.973 286.365 315.467 285.179 315.467C282.457 315.467 280.468 317.858 280.468 320.597C280.468 323.441 282.387 325.727 285.179 325.727C286.679 325.727 287.866 325.134 288.756 324L289.855 324.924C288.738 326.407 287.15 327.087 285.179 327.087C281.532 327.087 278.898 324.244 278.898 320.597C278.898 316.95 281.532 314.107 285.179 314.107C287.063 314.107 288.634 314.839 289.541 316.043M297.549 319.864C300.219 319.864 300.847 319.009 300.847 317.823C300.847 316.427 299.922 315.781 297.95 315.781L295.804 315.781L295.804 319.864ZM294.339 326.773L294.339 314.42L297.706 314.42C301.196 314.42 302.417 315.642 302.417 317.805C302.417 319.55 301.353 320.754 299.329 321.085L302.836 326.773L301.039 326.773L297.689 321.225L295.804 321.225L295.804 326.773ZM307.442 314.42L315.206 314.42L315.206 315.781L308.907 315.781L308.907 319.654L314.787 319.654L314.787 321.015L308.907 321.015L308.907 325.412L315.52 325.412L315.52 326.773L307.442 326.773ZM327.35 322.376L324.907 316.304L324.873 316.304L322.308 322.376ZM318.801 326.773L324.244 314.42L325.623 314.42L330.875 326.773L329.165 326.773L327.909 323.737L321.732 323.737L320.458 326.773ZM333.614 314.42L343.245 314.42L343.245 315.781L339.162 315.781L339.162 326.773L337.697 326.773L337.697 315.781L333.614 315.781ZM348.88 326.773L347.415 326.773L347.415 314.42L348.88 314.42ZM354.359 314.42L358.162 324.574L358.198 324.574L362.123 314.42L363.676 314.42L358.843 326.773L357.43 326.773L352.701 314.42ZM367.497 314.42L375.261 314.42L375.261 315.781L368.962 315.781L368.962 319.654L374.842 319.654L374.842 321.015L368.962 321.015L368.962 325.412L375.575 325.412L375.575 326.773L367.497 326.773ZM395.85 331.135L394.698 331.135L394.698 313.687L395.85 313.687ZM417.24 319.864L419.788 319.864C421.272 319.864 422.195 319.096 422.195 317.823C422.195 316.549 421.288 315.781 419.788 315.781L417.24 315.781ZM415.776 326.773L415.776 314.42L419.526 314.42C422.161 314.42 423.765 315.589 423.765 317.805C423.765 320.056 422.074 321.225 419.788 321.225L417.24 321.225L417.24 326.773ZM431.775 319.864C434.444 319.864 435.072 319.009 435.072 317.823C435.072 316.427 434.148 315.781 432.176 315.781L430.03 315.781L430.03 319.864ZM428.565 326.773L428.565 314.42L431.932 314.42C435.421 314.42 436.643 315.642 436.643 317.805C436.643 319.55 435.578 320.754 433.555 321.085L437.062 326.773L435.264 326.773L431.915 321.225L430.03 321.225L430.03 326.773ZM447.408 325.726C450.235 325.726 452.293 323.493 452.293 320.596C452.293 317.718 450.252 315.467 447.391 315.467C444.581 315.467 442.523 317.718 442.523 320.596C442.523 323.458 444.529 325.726 447.408 325.726M453.864 320.596C453.864 324.295 451.159 327.087 447.408 327.087C443.657 327.087 440.952 324.313 440.952 320.596C440.952 316.88 443.639 314.106 447.408 314.106C451.194 314.106 453.864 316.915 453.864 320.596M458.661 314.42L466.32 314.42L466.32 315.781L460.126 315.781L460.126 319.864L465.885 319.864L465.885 321.225L460.126 321.225L460.126 326.773L458.661 326.773ZM470.805 314.42L478.569 314.42L478.569 315.781L472.27 315.781L472.27 319.654L478.15 319.654L478.15 321.015L472.27 321.015L472.27 325.412L478.883 325.412L478.883 326.773L470.805 326.773ZM490.661 315.554L489.457 316.601C488.968 315.816 488.096 315.467 487.206 315.467C485.653 315.467 484.571 316.27 484.571 317.543C484.571 318.747 485.357 319.27 487.224 319.829C490.05 320.666 490.87 321.713 490.87 323.475C490.87 325.691 489.038 327.087 486.526 327.087C484.833 327.087 483.437 326.441 482.722 325.377L483.979 324.348C484.519 325.238 485.514 325.726 486.613 325.726C487.991 325.726 489.3 324.871 489.3 323.58C489.3 321.923 487.974 321.73 485.897 321.015C483.787 320.282 483.001 319.288 483.001 317.665C483.001 315.519 484.781 314.106 487.206 314.106C488.585 314.106 489.736 314.49 490.661 315.554M502.804 315.554L501.6 316.601C501.111 315.816 500.239 315.467 499.349 315.467C497.796 315.467 496.714 316.27 496.714 317.543C496.714 318.747 497.5 319.27 499.367 319.829C502.193 320.666 503.013 321.713 503.013 323.475C503.013 325.691 501.181 327.087 498.669 327.087C496.976 327.087 495.58 326.441 494.865 325.377L496.122 324.348C496.662 325.238 497.657 325.726 498.756 325.726C500.134 325.726 501.443 324.871 501.443 323.58C501.443 321.923 500.117 321.73 498.04 321.015C495.93 320.282 495.144 319.288 495.144 317.665C495.144 315.519 496.924 314.106 499.349 314.106C500.728 314.106 501.879 314.49 502.804 315.554M509.347 326.773L507.881 326.773L507.881 314.42L509.347 314.42ZM520.601 325.726C523.427 325.726 525.486 323.493 525.486 320.596C525.486 317.718 523.445 315.467 520.583 315.467C517.774 315.467 515.715 317.718 515.715 320.596C515.715 323.458 517.722 325.726 520.601 325.726M527.056 320.596C527.056 324.295 524.352 327.087 520.601 327.087C516.849 327.087 514.145 324.313 514.145 320.596C514.145 316.88 516.832 314.106 520.601 314.106C524.387 314.106 527.056 316.915 527.056 320.596M531.854 326.773L531.854 314.42L533.704 314.42L540.857 324.679L540.892 324.679L540.892 314.42L542.358 314.42L542.358 326.773L540.508 326.773L533.355 316.514L533.32 316.514L533.32 326.773ZM554.99 322.376L552.547 316.304L552.513 316.304L549.947 322.376ZM546.441 326.773L551.884 314.42L553.262 314.42L558.514 326.773L556.804 326.773L555.548 323.737L549.372 323.737L548.098 326.773ZM564.063 325.412L569.716 325.412L569.716 326.773L562.597 326.773L562.597 314.42L564.063 314.42ZM589.327 331.135L588.176 331.135L588.176 313.687L589.327 313.687ZM618.255 320.596C618.255 317.473 616.354 315.781 613.283 315.781L610.491 315.781L610.491 325.412L613.283 325.412C616.371 325.412 618.255 323.737 618.255 320.596M619.826 320.596C619.826 324.574 616.912 326.773 613.666 326.773L609.025 326.773L609.025 314.42L613.631 314.42C617.016 314.42 619.826 316.705 619.826 320.596M627.834 319.864C630.504 319.864 631.132 319.009 631.132 317.823C631.132 316.427 630.207 315.781 628.236 315.781L626.089 315.781L626.089 319.864ZM624.624 326.773L624.624 314.42L627.991 314.42C631.481 314.42 632.702 315.642 632.702 317.805C632.702 319.55 631.638 320.754 629.614 321.085L633.121 326.773L631.323 326.773L627.974 321.225L626.089 321.225L626.089 326.773ZM639.193 326.773L637.727 326.773L637.727 314.42L639.193 314.42ZM644.671 314.42L648.475 324.574L648.51 324.574L652.435 314.42L653.988 314.42L649.155 326.773L647.742 326.773L643.014 314.42ZM657.809 314.42L665.573 314.42L665.573 315.781L659.275 315.781L659.275 319.654L665.155 319.654L665.155 321.015L659.275 321.015L659.275 325.412L665.888 325.412L665.888 326.773L657.809 326.773ZM670.599 326.773L670.599 314.42L672.449 314.42L679.602 324.679L679.637 324.679L679.637 314.42L681.103 314.42L681.103 326.773L679.253 326.773L672.1 316.514L672.065 316.514L672.065 326.773Z"/><path fill="#97bb51" d="M685.828 208.865L681.299 229.829L675.816 255.209L654.628 255.209L654.209 255.209L659.692 229.829L640.424 229.829L644.953 208.865Z"/></symbol></svg>
+<div dir="rtl" lang="ar">
+  <div class="wrap" id="app"><div class="empty">جارٍ تحميل بيانات الفريق…</div></div>
+  <div id="toast" role="status" hidden></div>
+</div>
+
+<script>
+const PAGE_URL = 'https://claude.ai/artifact/V6t81EAJhaNaz53Fhtn8Vf';
+const ROLES = { employee: 'موظف', head: 'مسؤول قسم', hr: 'الموارد البشرية', gm: 'المدير العام' };
+const LOCALE = 'ar-SA-u-ca-gregory-nu-latn';
+const STATUS = { todo: 'لم تبدأ', doing: 'قيد التنفيذ', blocked: 'متعطلة', done: 'منجزة' };
+const DAY_LETTERS = ['ح', 'ن', 'ث', 'ر', 'خ'];
+const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const weekStart = s => addDays(s, -parse(s).getDay());
+const monthOf = s => s.slice(0, 7);
+const addMonths = (m, n) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + n, 1); return iso(d).slice(0, 7); };
+const fmt = (s, opts) => new Intl.DateTimeFormat(LOCALE, opts).format(parse(s));
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dayWord = n => n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? `${n} أيام` : `${n} يوم`;
+const storage = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+
+const today = () => iso(new Date());
+const startMonth = () => { const t = today(); return parse(t).getDate() <= 3 ? addMonths(monthOf(t), -1) : monthOf(t); };
+
+const S = {
+  mcp: null, contacts: new Map(), assignTo: null,
+  departments: [], dept: null, reportDept: '', demoRole: 'gm', stat: null,
+  db: null, demo: false, ready: false, unreachable: false, readOnly: false,
+  uid: null, isOwner: false, canWrite: false, watch: storage.get('pm_watch') === '1',
+  localEmp: storage.get('pm_me'),
+  team: [], live: new Map(), open_: new Map(), archive: new Map(), tasks: [],
+  daily: new Map(), dailyDate: today(), sendingDaily: false, revDate: today(),
+  tab: ['today', 'daily', 'review', 'week', 'month', 'mine', 'send', 'manage'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today',
+  empId: null, week: weekStart(today()), month: startMonth(),
+  openDetails: new Set(), blocking: null, confirm: null, loadedMonths: new Set(), liveFull: false,
+};
+const windowStart = addMonths(monthOf(today()), -1) + '-01';
+
+/* ---------- Derived data ---------- */
+const activeTeam = () => S.team.filter(e => e.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+const tasksFor = id => S.tasks.filter(t => t.employeeId === id);
+const isOpen = t => t.status !== 'done';
+const isLate = t => isOpen(t) && t.dueDate < today();
+const onTime = t => t.doneDate && t.doneDate <= t.dueDate;
+const weekDue = () => { const t = today(); const offset = parse(t).getDay() >= 5 ? 7 : 0; return addDays(weekStart(t), 4 + offset); };
+
+const roleOf = e => { const r = (e && e.role) || 'employee'; return r === 'manager' ? 'head' : r; };
+const activeDepts = () => S.departments.filter(d => d.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+const deptById = id => activeDepts().find(d => d.id === id) || null;
+const deptIdOf = e => (e && deptById(e.deptId) ? e.deptId : '');
+const deptNameOf = e => { const d = deptById(e && e.deptId); return d ? d.name : 'بدون قسم'; };
+const isWorker = e => roleOf(e) !== 'gm' && (roleOf(e) !== 'hr' || !!deptIdOf(e));
+const workers = () => activeTeam().filter(isWorker);
+const leadsDept = e => roleOf(e) === 'head';
+const deptWorkers = id => workers().filter(e => deptIdOf(e) === id).sort((a, b) => leadsDept(b) - leadsDept(a));
+const headOf = id => activeTeam().find(e => deptIdOf(e) === id && leadsDept(e)) || null;
+// Work by a head, or in a department with no head, goes straight to the GM.
+const needsHeadReview = e => !!e && !leadsDept(e) && !!headOf(deptIdOf(e));
+const memberName = id => (S.team.find(e => e.id === id) || {}).name || '';
+const DEMO_ME = { gm: 'd7', hr: 'd8', head: 'd6', emp: 'd0' };
+
+function me() {
+  const team = activeTeam();
+  if (S.demo) return team.find(e => e.id === (S.demoMe || DEMO_ME[S.demoRole])) || null;
+  return team.find(e => S.uid && e.userId === S.uid) || team.find(e => e.id === S.localEmp) || null;
+}
+const writable = () => S.demo || (S.canWrite && !S.readOnly);
+function mode() {
+  const m = me();
+  if (m) return roleOf(m);
+  if (S.isOwner) return 'owner';
+  if (!writable()) return 'viewer';
+  return activeTeam().length ? 'unknown' : 'owner';
+}
+const companyWide = () => ['gm', 'hr', 'owner', 'viewer'].includes(mode());
+const canManage = () => (S.demo ? mode() === 'gm' : writable() && (S.isOwner || mode() === 'gm' || activeTeam().length === 0));
+const canAssign = () => writable() && (['gm', 'head'].includes(mode()) || (mode() === 'hr' && leadsDept(me())));
+function visibleWorkers() {
+  const m = mode();
+  if (companyWide()) return workers();
+  if (m === 'head' && deptIdOf(me())) return deptWorkers(deptIdOf(me()));
+  return me() && isWorker(me()) ? [me()] : [];
+}
+function assignTargets() {
+  const m = mode();
+  if (m === 'gm') return workers();
+  if (m === 'head') return visibleWorkers().filter(e => e.id !== me().id);
+  if (m === 'hr' && leadsDept(me())) return deptWorkers(deptIdOf(me())).filter(e => e.id !== me().id);
+  return [];
+}
+const canEditEmp = id => writable() && !!me() && me().id === id;
+const canDelete = t => writable() && (canManage() || (!!me() && (t.assignedBy === me().id || (t.employeeId === me().id && !t.assignedBy))));
+const reportTeam = () => visibleWorkers().filter(e => !companyWide() || !S.reportDept || (S.reportDept === '_none' ? !deptIdOf(e) : deptIdOf(e) === S.reportDept));
+
+function todaySet(tasks) {
+  const t = today();
+  const doneToday = tasks.filter(x => x.cadence === 'day' && x.doneDate === t);
+  const open = tasks.filter(x => x.cadence === 'day' && isOpen(x) && x.dueDate <= t);
+  return { doneToday, open };
+}
+function weekSet(tasks, start) {
+  const end = addDays(start, 6);
+  return tasks.filter(x => x.dueDate >= start && x.dueDate <= end);
+}
+function monthStats(tasks, m) {
+  const done = tasks.filter(x => x.doneDate && monthOf(x.doneDate) === m);
+  const unfinished = tasks.filter(x => isLate(x) && monthOf(x.dueDate) === m);
+  const projects = {};
+  done.forEach(x => { const k = x.project || 'بدون مشروع'; projects[k] = (projects[k] || 0) + 1; });
+  return {
+    done, unfinished, projects,
+    daily: done.filter(x => x.cadence === 'day').length,
+    weekly: done.filter(x => x.cadence === 'week').length,
+    timely: done.length ? Math.round(100 * done.filter(onTime).length / done.length) : null,
+    activeDays: new Set(done.map(x => x.doneDate)).size,
+  };
+}
+function lastUpdate(tasks) {
+  return tasks.reduce((m, t) => (t.updatedAt && t.updatedAt > m ? t.updatedAt : m), '');
+}
+function whenText(stamp) {
+  if (!stamp) return 'لا يوجد تحديث بعد';
+  const d = new Date(stamp), day = iso(d);
+  const time = new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' }).format(d);
+  if (day === today()) return `اليوم ${time}`;
+  if (day === addDays(today(), -1)) return `أمس ${time}`;
+  return fmt(day, { day: 'numeric', month: 'long' });
+}
+
+/* ---------- Pieces ---------- */
+const statusPill = t => `<span class="pill p-${t.status}">${STATUS[t.status] || ''}</span>`;
+const latePill = t => isLate(t) ? `<span class="pill p-late">متأخرة ${dayWord(daysBetween(t.dueDate, today()))}</span>` : '';
+const projectTag = t => t.project ? `<span class="tag">${esc(t.project)}</span>` : '';
+
+function meter(done, total, label) {
+  const pct = total ? Math.round(100 * done / total) : 0;
+  const marks = total <= 14
+    ? `<div class="tally" role="img" aria-label="${label}: ${done} من ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</div>`
+    : `<div class="meter" role="img" aria-label="${label}: ${done} من ${total}"><span style="width:${pct}%"></span></div>`;
+  return `<div class="progress"><span>${label}</span>${marks}<span class="num">${done}/${total}</span></div>`;
+}
+const ARROW = '38,1 360,0 284,296 129,296 166,151 0,151';
+const brandArt = () => `<svg class="art" viewBox="-14 -18 390 330" aria-hidden="true"><defs><linearGradient id="art-fill" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97bb51" stop-opacity=".62"/><stop offset="1" stop-color="#97bb51" stop-opacity=".1"/></linearGradient></defs><polygon points="${ARROW}" fill="url(#art-fill)"/><polygon points="${ARROW}" fill="none" stroke="#97bb51" stroke-width="1" transform="translate(-12 -14)"/></svg>`;
+function pulseBoard(team) {
+  const days = [];
+  for (let d = today(); days.length < 10; d = addDays(d, -1)) if (parse(d).getDay() < 5) days.unshift(d);
+  const dayName = d => DAY_NAMES[parse(d).getDay()];
+  const counts = team.map(e => days.map(d => tasksFor(e.id).filter(x => x.doneDate === d).length));
+  const max = Math.max(1, ...counts.flat());
+  const rows = team.map((e, r) => `<button class="who" data-act="open-emp" data-id="${esc(e.id)}">${esc(e.name)}</button>${days.map((d, c) => {
+    const n = counts[r][c];
+    return `<span class="cell l${n ? Math.ceil(4 * n / max) : 0}${d === today() ? ' today' : ''}" title="${esc(e.name)}، ${dayName(d)} ${esc(fmt(d, { day: 'numeric', month: 'long' }))}: أنجز ${n}"><span>${n || ''}</span></span>`;
+  }).join('')}<span class="total">${counts[r].reduce((a, b) => a + b, 0)}</span>`).join('');
+  return `<section><div class="section-head"><h2>الإنجـــاز اليومـــي <span class="muted small">آخر 10 أيام عمل</span></h2><span class="heat-key">أقل إنجاز <i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> أكثر</span></div>
+    <div class="pulse-scroll"><div class="pulse"><span></span>${days.map(d => `<span class="head${d === today() ? ' now' : ''}">${DAY_LETTERS[parse(d).getDay()]}<br><span class="num">${parse(d).getDate()}</span></span>`).join('')}<span class="head">المجموع</span>${rows}</div></div></section>`;
+}
+function dayStrip(tasks) {
+  const start = weekStart(today());
+  return `<div class="days" aria-label="أيام الأسبوع التي فيها إنجاز">${DAY_LETTERS.map((L, i) => {
+    const d = addDays(start, i), n = tasks.filter(x => x.doneDate === d).length;
+    return `<span class="day${n ? ' has' : ''}${d === today() ? ' today' : ''}" title="${DAY_NAMES[i]}: أنجز ${n}"><span>${L}</span></span>`;
+  }).join('')}</div>`;
+}
+function taskRow(t) {
+  const editable = canEditEmp(t.employeeId);
+  const check = editable
+    ? `<button class="check" data-act="toggle-done" data-id="${esc(t.id)}" aria-label="${t.status === 'done' ? 'إرجاع المهمة لغير منجزة' : 'تعليم المهمة كمنجزة'}">✓</button>`
+    : `<span class="check" aria-hidden="true" style="text-align:center">✓</span>`;
+  const delKey = 'del:' + t.id;
+  let actions = '';
+  if (editable) {
+    if (t.status === 'todo') actions += `<button class="btn" data-act="start" data-id="${esc(t.id)}">بدأت فيها</button>`;
+    if (t.status === 'doing') actions += `<button class="btn" data-act="pause" data-id="${esc(t.id)}">إيقاف</button>`;
+    if (t.status === 'blocked') actions += `<button class="btn" data-act="start" data-id="${esc(t.id)}">استئناف</button>`;
+    if (t.status === 'todo' || t.status === 'doing') actions += `<button class="btn" data-act="block" data-id="${esc(t.id)}">متعطلة</button>`;
+  }
+  if (canDelete(t)) actions += S.confirm === delKey
+    ? `<button class="btn danger" data-act="delete" data-id="${esc(t.id)}">تأكيد الحذف</button>`
+    : `<button class="btn" data-act="ask-delete" data-id="${esc(t.id)}">حذف</button>`;
+  const assigned = t.assignedBy ? `<span class="tag">من: ${esc(memberName(t.assignedBy))} · الموعد: ${esc(fmt(t.dueDate, { day: 'numeric', month: 'long' }))}</span>` : '';
+  const details = t.details ? `<div class="t-details">${esc(t.details)}</div>` : '';
+  const blockForm = S.blocking === t.id
+    ? `<form class="inline-form" data-form="block" data-id="${esc(t.id)}"><input type="text" id="block-${esc(t.id)}" placeholder="وش سبب التعطل؟ مثال: بانتظار اعتماد الاستشاري" required autofocus><button class="btn primary">حفظ</button><button type="button" class="btn" data-act="cancel-block">إلغاء</button></form>`
+    : '';
+  return `<li class="task s-${t.status}">${check}<div><div class="t-title">${esc(t.title)}</div>${details}<div class="t-meta">${statusPill(t)}${latePill(t)}${projectTag(t)}${assigned}${t.note && t.status === 'blocked' ? `<span class="t-note">${esc(t.note)}</span>` : ''}${t.returned && isOpen(t) ? `<span class="t-note">رجّعها ${esc(t.returned.name)} كغير منجزة${t.returned.reason ? ': ' + esc(t.returned.reason) : ''}</span>` : ''}</div></div><div class="t-actions">${actions}</div>${blockForm}</li>`;
+}
+const taskList = (list, emptyText) => list.length
+  ? `<ul class="tasks">${list.map(taskRow).join('')}</ul>`
+  : `<p class="muted small">${emptyText}</p>`;
+
+function addForm(empId) {
+  const projects = [...new Set(S.tasks.map(t => t.project).filter(Boolean))];
+  return `<form class="add" data-form="task" data-emp="${esc(empId)}">
+    <label class="field wide">المهمة<input type="text" id="task-title-${esc(empId)}" placeholder="اكتب المهمة واضغط إدخال" required></label>
+    <label class="field">المشروع<input type="text" id="task-project-${esc(empId)}" list="projects" placeholder="اختياري"></label>
+    <label class="field">النوع<select id="task-cadence-${esc(empId)}"><option value="day">مهمة اليوم</option><option value="week">مهمة الأسبوع</option></select></label>
+    <button class="btn primary">إضافة</button>
+    <datalist id="projects">${projects.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+  </form>`;
+}
+
+/* ---------- Views ---------- */
+function viewToday() {
+  const team = visibleWorkers();
+  if (S.empId) { const e = team.find(x => x.id === S.empId); if (e) return viewEmployee(e, true); S.empId = null; }
+  if (S.stat) return viewStat();
+  if (mode() === 'head') {
+    const id = deptIdOf(me());
+    return id ? viewDept(id) : '<div class="notice warn">لم يتم تحديد قسمك بعد. اطلب من المدير العام تحديده من «إدارة الفريق».</div>';
+  }
+  if (S.dept) return viewDept(S.dept);
+  return viewCompany();
+}
+function heroSummary(title, sub, team) {
+  const t = today();
+  const ids = new Set(team.map(e => e.id));
+  const all = S.tasks.filter(x => ids.has(x.employeeId));
+  const tile = (kind, cls) => {
+    const n = all.filter(STAT_KINDS[kind].match).length;
+    return `<button class="tile ${cls}${cls === 'alert' && n ? ' hot' : ''}" data-act="open-stat" data-kind="${kind}" aria-current="${S.stat && S.stat.kind === kind}" aria-label="${STAT_KINDS[kind].label}: ${n}. عرض التفاصيل"><span class="in"><b>${n}</b><span class="lbl">${STAT_KINDS[kind].label} ←</span></span></button>`;
+  };
+  return `<div class="hero"><div class="hero-text">
+      <div><p class="hero-title">${esc(title)}</p>${sub ? `<p class="muted">${sub}</p>` : ''}</div>
+      <div class="summary">${tile('doing', 'lead')}${tile('done', '')}${tile('late', 'alert')}${tile('blocked', 'alert')}</div></div>${brandArt()}</div>`;
+}
+const STAT_KINDS = {
+  doing: { label: 'قيد التنفيذ الآن', title: 'قيـــد التنفيـــذ الآن', empty: 'لا توجد مهام قيد التنفيذ الآن.', match: x => x.status === 'doing' },
+  done: { label: 'أُنجزت اليوم', title: 'أُنجـــزت اليـــوم', empty: 'لم تُنجز أي مهمة اليوم بعد.', match: x => x.doneDate === today() },
+  late: { label: 'متأخرة', title: 'المهـــام المتأخـــرة', empty: 'لا توجد مهام متأخرة.', match: x => isLate(x) },
+  blocked: { label: 'متعطلة', title: 'المهـــام المتعطلـــة', empty: 'لا توجد مهام متعطلة.', match: x => x.status === 'blocked' },
+};
+function statItem(t, kind) {
+  const e = S.team.find(x => x.id === t.employeeId) || {};
+  const deptId = deptIdOf(e), head = deptId ? headOf(deptId) : null;
+  const fmtDay = d => esc(fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const fact = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return `<article class="stat-item">
+    <div class="stat-item-top"><span class="stat-item-title">${esc(t.title)}</span>${statusPill(t)}${latePill(t)}</div>
+    ${t.details ? `<p class="muted small">${esc(t.details)}</p>` : ''}
+    ${t.status === 'blocked' ? `<p class="stat-reason"><b>سبب التعطل:</b> ${t.note ? esc(t.note) : 'لم يُكتب سبب'}</p>` : ''}
+    <dl class="facts">
+      ${fact('المسؤول عن المهمة', `<button class="person-link" data-act="open-emp" data-id="${esc(t.employeeId)}">${esc(e.name || '')}</button>${e.title ? `<br><span class="muted small">${esc(e.title)}</span>` : ''}`)}
+      ${fact('القسم', esc(deptNameOf(e)))}
+      ${fact('مسؤول القسم', head ? esc(head.name) : 'لم يحدد')}
+      ${fact('مصدر المهمة', t.assignedBy ? `أرسلها ${esc(memberName(t.assignedBy))}` : 'أضافها الموظف بنفسه')}
+      ${t.project ? fact('المشروع', esc(t.project)) : ''}
+      ${fact('موعد التسليم', fmtDay(t.dueDate))}
+      ${kind === 'done' ? fact('حالة الموعد', onTime(t) ? 'في الموعد' : 'بعد الموعد') : ''}
+      ${fact('آخر تحديث', esc(whenText(t.updatedAt)))}
+    </dl></article>`;
+}
+function viewStat() {
+  const kind = S.stat.kind, def = STAT_KINDS[kind];
+  const visible = new Set(visibleWorkers().map(e => e.id));
+  const scopeId = S.stat.dept;
+  const team = (scopeId ? deptWorkers(scopeId === '_none' ? '' : scopeId) : visibleWorkers()).filter(e => visible.has(e.id));
+  const ids = new Set(team.map(e => e.id));
+  const list = S.tasks.filter(x => ids.has(x.employeeId) && def.match(x))
+    .sort((a, b) => (kind === 'done' ? (a.updatedAt < b.updatedAt ? 1 : -1) : (a.dueDate < b.dueDate ? -1 : 1)));
+  const scopeName = scopeId === '_none' ? 'بدون قسم' : scopeId && deptById(scopeId) ? deptById(scopeId).name : mode() === 'head' ? deptNameOf(me()) : 'كل الأقسام';
+  const groups = new Map();
+  list.forEach(t => {
+    const key = deptIdOf(S.team.find(x => x.id === t.employeeId)) || '_none';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(t);
+  });
+  const order = [...activeDepts().map(d => d.id), '_none'].filter(k => groups.has(k));
+  const showGroups = !scopeId && mode() !== 'head';
+  const body = !list.length
+    ? `<div class="empty">${def.empty}</div>`
+    : showGroups
+      ? order.map(k => {
+        const head = k === '_none' ? null : headOf(k);
+        return `<section class="stat-group"><div class="stat-group-head"><h2>${esc(k === '_none' ? 'بدون قسم' : deptById(k).name)}</h2><span class="muted small">المسؤول: ${head ? esc(head.name) : 'لم يحدد'} · عدد المهام: <span class="num">${groups.get(k).length}</span></span></div>${groups.get(k).map(t => statItem(t, kind)).join('')}</section>`;
+      }).join('')
+      : `<section class="stat-group">${list.map(t => statItem(t, kind)).join('')}</section>`;
+  return `<div><button class="btn" data-act="back">→ رجوع</button></div>
+    ${heroSummary(def.title.replace(/\s+/g, ' '), `${esc(scopeName)} · عدد المهام: <span class="num">${list.length}</span>`, team)}
+    ${body}`;
+}
+function attentionList(team) {
+  const ids = new Set(team.map(e => e.id));
+  const all = S.tasks.filter(x => ids.has(x.employeeId));
+  const late = all.filter(x => isLate(x) && x.status !== 'blocked').sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1));
+  const attention = [...all.filter(x => x.status === 'blocked'), ...late];
+  if (!attention.length) return '';
+  return `<section><h2>تحتـــاج انتبـــاه</h2><ul class="attention">${attention.slice(0, 8).map(x => `<li><strong>${esc(memberName(x.employeeId))}</strong><span>${esc(x.title)}</span>${x.status === 'blocked' ? statusPill(x) : latePill(x)}${x.status === 'blocked' && x.note ? `<span class="t-note">${esc(x.note)}</span>` : ''}</li>`).join('')}${attention.length > 8 ? `<li class="muted small">و${attention.length - 8} مهام أخرى في صفحات الموظفين</li>` : ''}</ul></section>`;
+}
+function viewCompany() {
+  if (!workers().length && !activeDepts().length) return viewEmptyTeam();
+  const cards = activeDepts().map(d => deptCard(d.id, d.name));
+  if (workers().some(e => !deptIdOf(e))) cards.push(deptCard('_none', 'بدون قسم'));
+  return `${heroSummary('أقســـام الشركـــة', '', workers())}
+    ${attentionList(workers())}
+    <section><h2>اختـــر القســـم</h2><div class="cards">${cards.join('')}</div></section>`;
+}
+function deptCard(id, name) {
+  const team = deptWorkers(id === '_none' ? '' : id);
+  const ids = new Set(team.map(e => e.id));
+  const tasks = S.tasks.filter(x => ids.has(x.employeeId));
+  const wk = weekSet(tasks, weekStart(today()));
+  const head = id === '_none' ? null : headOf(id);
+  const late = tasks.filter(isLate).length, blocked = tasks.filter(x => x.status === 'blocked').length;
+  return `<button class="card dept-card" data-act="open-dept" data-id="${esc(id)}"><span class="dept-name">${esc(name)}</span>
+    <span>المسؤول: <b>${head ? esc(head.name) : '<span class="muted">لم يحدد</span>'}</b> <span class="muted small">· عدد الموظفين: <span class="num">${team.length}</span></span></span>
+    ${meter(wk.filter(x => x.status === 'done').length, wk.length, 'الأسبوع')}
+    <span class="chips"><span class="pill p-doing">قيد التنفيذ: ${tasks.filter(x => x.status === 'doing').length}</span>${late ? `<span class="pill p-late">متأخرة: ${late}</span>` : ''}${blocked ? `<span class="pill p-blocked">متعطلة: ${blocked}</span>` : ''}</span>
+    <span class="dept-go">عرض القسم والموظفين ←</span></button>`;
+}
+function viewDept(id) {
+  const dept = id === '_none' ? { name: 'بدون قسم' } : deptById(id);
+  if (!dept) { S.dept = null; return viewCompany(); }
+  const team = deptWorkers(id === '_none' ? '' : id);
+  const head = id === '_none' ? null : headOf(id);
+  const sub = id === '_none' ? 'حدد قسم كل موظف من «إدارة الفريق».' : `المسؤول: ${head ? esc(head.name) : 'لم يحدد'}`;
+  return `${companyWide() ? '<div><button class="btn" data-act="back">→ كل الأقسام</button></div>' : ''}
+    ${heroSummary(dept.name, sub, team)}
+    ${canAssign() ? '<div><button class="btn primary" data-act="tab" data-tab="send">إرسال مهمة جديدة</button></div>' : ''}
+    ${team.length ? `${attentionList(team)}${pulseBoard(team)}
+    <section><h2>كـــل شخـــص ومهامـــه</h2><div class="cards">${team.map(personCard).join('')}</div></section>` : '<div class="empty">لا يوجد موظفون في هذا القسم بعد.</div>'}`;
+}
+function personCard(e) {
+  const t = today(), tasks = tasksFor(e.id);
+  const doing = tasks.filter(x => x.status === 'doing');
+  const waiting = tasks.filter(x => isOpen(x) && x.status !== 'doing').sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1));
+  const { doneToday, open } = todaySet(tasks);
+  const wk = weekSet(tasks, weekStart(t));
+  const lateN = tasks.filter(isLate).length, blockedN = tasks.filter(x => x.status === 'blocked').length;
+  const stamp = lastUpdate(tasks);
+  const stale = parse(t).getDay() < 5 && (!stamp || iso(new Date(stamp)) !== t);
+  return `<article class="card" data-act="open-emp" data-id="${esc(e.id)}">
+      <div class="card-head"><div class="id"><span class="mark" aria-hidden="true"><span>${esc([...e.name][0] || '')}</span></span><div><button class="name">${esc(e.name)}</button><div class="muted small">${esc(e.title || '')}</div></div></div>${stale ? '<span class="pill p-stale">لم يحدّث اليوم</span>' : ''}</div>
+      ${leadsDept(e) ? '<div><span class="pill p-doing">مسؤول القسم</span></div>' : ''}
+      ${doing.length
+        ? `<div class="focus"><div class="box-head"><i class="dot" aria-hidden="true"></i>قيد التنفيذ الآن<span class="count">${doing.length}</span></div><ul class="focus-list">${doing.slice(0, 3).map(x => `<li><span class="val">${esc(x.title)}</span>${projectTag(x)}<span class="due">التسليم: ${esc(fmt(x.dueDate, { day: 'numeric', month: 'long' }))}</span>${latePill(x)}</li>`).join('')}${doing.length > 3 ? `<li class="muted small">و${doing.length - 3} مهام أخرى</li>` : ''}</ul></div>`
+        : '<div class="focus idle"><div class="box-head">قيد التنفيذ الآن</div><span class="muted small">لا توجد مهمة قيد التنفيذ حالياً</span></div>'}
+      ${waiting.length ? `<div class="queue"><div class="box-head">المهام الباقية<span class="count">${waiting.length}</span></div><ul class="mini">${waiting.slice(0, 4).map(x => `<li><span>${esc(x.title)}</span>${statusPill(x)}${latePill(x)}</li>`).join('')}${waiting.length > 4 ? `<li class="muted small">و${waiting.length - 4} مهام أخرى</li>` : ''}</ul></div>` : ''}
+      ${meter(doneToday.length, doneToday.length + open.length, 'اليوم')}
+      ${meter(wk.filter(x => x.status === 'done').length, wk.length, 'الأسبوع')}
+      ${dayStrip(tasks)}
+      <div class="chips">${lateN ? `<span class="pill p-late">متأخرة: ${lateN}</span>` : ''}${blockedN ? `<span class="pill p-blocked">متعطلة: ${blockedN}</span>` : ''}<span class="muted small">آخر تحديث: ${esc(whenText(stamp))}</span></div>
+      ${reportBtns(e)}
+    </article>`;
+}
+
+function viewEmptyTeam() {
+  if (canManage()) return `<section class="panel"><h2>ابـــدأ بالأقســـام والفريـــق</h2><p class="muted">أضف الأقسام، بعدها الأسماء ودور كل شخص. وكل شخص يفتح الصفحة أول مرة يختار اسمه.</p><div class="chips"><button class="btn" data-act="demo-on">شوف الصفحة ببيانات مثال</button></div></section>${viewManage()}`;
+  return `<div class="empty"><p>لم تتم إضافة الأقسام والفريق بعد.</p><button class="btn" data-act="demo-on">شوف الصفحة ببيانات مثال</button></div>`;
+}
+const roleOptions = selected => Object.entries(ROLES).map(([k, l]) => `<option value="${k}" ${k === selected ? 'selected' : ''}>${l}</option>`).join('');
+const deptOptions = selected => `<option value="">بدون قسم</option>${activeDepts().map(d => `<option value="${esc(d.id)}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}`;
+const teamForm = () => `<form class="form-grid" data-form="member">
+    <label class="field">الاسم<input type="text" id="member-name" required></label>
+    <label class="field">المسمى الوظيفي<input type="text" id="member-title" placeholder="مثال: مدير مشروع"></label>
+    <label class="field">القسم<select id="member-dept">${deptOptions('')}</select></label>
+    <label class="field">الدور<select id="member-role">${roleOptions('employee')}</select></label>
+    <label class="field">الإيميل<input type="email" id="member-email" dir="ltr"></label>
+    <label class="field">الجوال<input type="tel" id="member-phone" dir="ltr" placeholder="05xxxxxxxx"></label>
+    <button class="btn primary">إضافة للفريق</button>
+  </form>`;
+function viewManage() {
+  const depts = activeDepts().map(d => {
+    const rm = 'rm-dept:' + d.id;
+    return `<div class="team-row"><form class="contact-form" data-form="dept-rename" data-id="${esc(d.id)}"><label class="field">اسم القسم<input type="text" id="dept-name-${esc(d.id)}" value="${esc(d.name)}" required></label><span class="muted small">المسؤول: ${headOf(d.id) ? esc(headOf(d.id).name) : 'لم يحدد'} · الموظفون: <span class="num">${deptWorkers(d.id).length}</span></span><span class="chips"><button class="btn">حفظ</button>${S.confirm === rm ? `<button type="button" class="btn danger" data-act="remove-dept" data-id="${esc(d.id)}">تأكيد الإزالة</button>` : `<button type="button" class="btn" data-act="ask-remove-dept" data-id="${esc(d.id)}">إزالة</button>`}</span></form></div>`;
+  }).join('');
+  const rows = activeTeam().map(e => {
+    const rm = 'rm:' + e.id, c = S.contacts.get(e.id) || {};
+    return `<div class="team-row"><div><strong>${esc(e.name)}</strong> <span class="muted small">${esc(e.title || '')}</span> ${e.userId ? '<span class="tag">مربوط بحساب</span>' : ''}</div>
+      <div class="chips"><select data-dept-for="${esc(e.id)}" aria-label="قسم ${esc(e.name)}">${deptOptions(deptIdOf(e))}</select><select data-role-for="${esc(e.id)}" aria-label="دور ${esc(e.name)}">${roleOptions(roleOf(e))}</select>
+      ${e.userId ? `<button class="btn" data-act="unlink" data-id="${esc(e.id)}">فك ربط الحساب</button>` : ''}
+      ${S.confirm === rm ? `<button class="btn danger" data-act="remove-member" data-id="${esc(e.id)}">تأكيد الإزالة</button>` : `<button class="btn" data-act="ask-remove" data-id="${esc(e.id)}">إزالة</button>`}</div>
+      <form class="contact-form" data-form="contact" data-id="${esc(e.id)}"><label class="field">الإيميل<input type="email" id="contact-email-${esc(e.id)}" dir="ltr" value="${esc(c.email)}"></label><label class="field">الجوال<input type="tel" id="contact-phone-${esc(e.id)}" dir="ltr" value="${esc(c.phone)}" placeholder="05xxxxxxxx"></label><button class="btn">حفظ بيانات التواصل</button></form></div>`;
+  }).join('');
+  return `<section class="panel"><h2>الأقســـام</h2>${depts ? `<div>${depts}</div>` : '<p class="muted small">لا توجد أقسام بعد.</p>'}
+      <form class="contact-form" data-form="dept-add"><label class="field">قسم جديد<input type="text" id="dept-new" required placeholder="مثال: إدارة المشاريع"></label><span></span><button class="btn primary">إضافة القسم</button></form></section>
+    <section class="panel"><h2>الفريـــق</h2>${rows ? `<div>${rows}</div>` : ''}${teamForm()}</section>`;
+}
+
+function viewEmployee(e, withBack) {
+  const t = today(), tasks = tasksFor(e.id);
+  const { doneToday, open } = todaySet(tasks);
+  const start = weekStart(t);
+  const weekly = tasks.filter(x => x.cadence === 'week' && (isOpen(x) || (x.doneDate && x.doneDate >= start))).sort((a, b) => (a.status === 'done') - (b.status === 'done'));
+  const isSelf = me() && me().id === e.id;
+  const dayList = [...open.sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1)), ...doneToday];
+  const m = monthOf(t), st = monthStats(tasks, m);
+  return `<div class="section-head"><div>${withBack ? '<button class="btn" data-act="back">→ رجوع</button> ' : ''}</div></div>
+    <section class="panel"><div class="section-head"><div><h2>${esc(e.name)}</h2><span class="muted small">${esc(e.title || '')}</span></div><span class="muted small">آخر تحديث: ${esc(whenText(lastUpdate(tasks)))}</span></div>${dayStrip(tasks)}</section>
+    ${canReport(e) ? `<section class="panel"><h3>تحميـــل تقريـــر ${esc(e.name)}</h3><div class="form-grid"><label class="field">تاريخ التقرير<input type="date" id="report-date-${esc(e.id)}" max="${today()}" value="${today()}"></label>${REPORT_KINDS.map(([k, l]) => `<button class="btn dl" data-act="report" data-id="${esc(e.id)}" data-kind="${k}" ${S.reporting ? 'disabled' : ''}>${DL_ICON}${S.reporting === e.id + k ? 'جارٍ التجهيز…' : l}</button>`).join('')}</div><p class="muted small">التقرير الأسبوعي يغطي الأسبوع اللي فيه التاريخ المختار، من الأحد إلى الخميس.</p></section>` : ''}
+    ${isSelf && writable() ? addForm(e.id) : ''}
+    ${assignTargets().some(x => x.id === e.id) ? `<div><button class="btn primary" data-act="assign-to" data-id="${esc(e.id)}">إرسال مهمة لـ${esc(e.name)}</button></div>` : ''}
+    <div class="two">
+      <section class="panel"><h3>مهام اليوم</h3>${taskList(dayList, 'لا توجد مهام مسجلة لليوم.')}</section>
+      <section class="panel"><h3>مهام الأسبوع</h3>${taskList(weekly, 'لا توجد مهام مسجلة لهذا الأسبوع.')}</section>
+    </div>
+    <section class="panel"><div class="section-head"><h3>إنتاج ${esc(fmt(m + '-01', { month: 'long' }))}</h3><span class="muted small">منجز: <b class="num">${st.done.length}</b> · في الموعد: <b class="num">${st.timely == null ? '—' : st.timely + '%'}</b></span></div>
+      ${st.done.length ? `<ul class="mini">${st.done.slice().sort((a, b) => (a.doneDate < b.doneDate ? 1 : -1)).slice(0, 15).map(x => `<li><span class="muted small num">${esc(fmt(x.doneDate, { day: 'numeric', month: 'short' }))}</span><span>${esc(x.title)}</span>${projectTag(x)}</li>`).join('')}</ul>` : '<p class="muted small">لا يوجد إنجاز مسجل في هذا الشهر بعد.</p>'}
+    </section>`;
+}
+
+const EMAIL_STATUS = {
+  sent: ['p-done', 'وصل الإيميل'],
+  demo: ['p-todo', 'مثال: لم يُرسل إيميل'],
+  'no-email': ['p-stale', 'لا يوجد إيميل مسجل'],
+  unavailable: ['p-stale', 'الإيميل غير متاح من هذا الحساب'],
+  unknown: ['p-stale', 'غير مؤكد: راجع المرسلة في Gmail'],
+  failed: ['p-late', 'لم يُرسل الإيميل'],
+  pending: ['p-todo', 'جارٍ الإرسال'],
+};
+function phoneDigits(raw) {
+  let d = String(raw || '').replace(/\D/g, '').replace(/^00/, '');
+  if (/^05\d{8}$/.test(d)) d = '966' + d.slice(1);
+  else if (/^5\d{8}$/.test(d)) d = '966' + d;
+  return d;
+}
+function taskMessage(t) {
+  const lines = [`مهمة جديدة من ${memberName(t.assignedBy)}:`, t.title];
+  if (t.details) lines.push(t.details);
+  if (t.project) lines.push(`المشروع: ${t.project}`);
+  lines.push(`الموعد: ${fmt(t.dueDate, { day: 'numeric', month: 'long', year: 'numeric' })}`, `صفحة المتابعة: ${PAGE_URL}`);
+  return lines;
+}
+function whatsappLink(t) {
+  if (S.demo) return '<span class="btn" aria-disabled="true" style="opacity:.5">واتساب (غير متاح في المثال)</span>';
+  const phone = phoneDigits((S.contacts.get(t.employeeId) || {}).phone);
+  if (!phone) return '<span class="muted small">لا يوجد جوال مسجل</span>';
+  return `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(taskMessage(t).join('\n'))}">إرسال واتساب</a>`;
+}
+function viewSend() {
+  const team = assignTargets();
+  if (!team.length) return '<div class="empty">لا يوجد موظفون تقدر ترسل لهم مهام بعد.</div>';
+  const missing = team.filter(e => !(S.contacts.get(e.id) || {}).email);
+  const ids = new Set(team.map(e => e.id));
+  const sent = S.tasks.filter(t => t.assignedBy && ids.has(t.employeeId)).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 10);
+  const groups = mode() === 'gm'
+    ? [...activeDepts().map(d => [d.name, team.filter(e => deptIdOf(e) === d.id)]), ['بدون قسم', team.filter(e => !deptIdOf(e))]].filter(([, list]) => list.length)
+    : [[null, team]];
+  const options = groups.map(([name, list]) => {
+    const items = list.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');
+    return name ? `<optgroup label="${esc(name)}">${items}</optgroup>` : items;
+  }).join('');
+  return `<section class="panel"><h2>إرســـال مهمـــة جديـــدة</h2>
+      <form class="form-grid" data-form="assign">
+        <label class="field">الموظف<select id="assign-emp" required><option value="">اختر…</option>${options}</select></label>
+        <label class="field">موعد التسليم<input type="date" id="assign-due" min="${today()}" value="${today()}" required></label>
+        <label class="field">المشروع<input type="text" id="assign-project" list="assign-projects" placeholder="اختياري"></label>
+        <label class="field wide">المهمة<input type="text" id="assign-title" required></label>
+        <label class="field wide">تفاصيل<input type="text" id="assign-details" placeholder="اختياري"></label>
+        <button class="btn primary">إرسال المهمة والإيميل</button>
+        <datalist id="assign-projects">${[...new Set(S.tasks.map(t => t.project).filter(Boolean))].map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+      </form>
+      ${missing.length ? `<p class="small" style="color:var(--warn)">بدون إيميل مسجل: ${missing.map(e => esc(e.name)).join('، ')}. ${canManage() ? 'أضفه من تبويب «إدارة الفريق».' : 'اطلب تسجيله من المدير العام.'}</p>` : ''}
+      <p class="muted small">الإيميل يُرسل من حساب Gmail لمن يضغط إرسال. أما الجوال فبضغطة على زر واتساب في القائمة تحت.</p>
+    </section>
+    <section class="panel"><h2>آخـــر المهـــام المرسلـــة</h2>
+      ${sent.length ? sent.map(t => {
+        const [cls, label] = EMAIL_STATUS[t.emailStatus] || EMAIL_STATUS.pending;
+        const retry = ['failed', 'unknown', 'unavailable', 'no-email'].includes(t.emailStatus);
+        return `<div class="sent-row"><div><strong>${esc(memberName(t.employeeId))}</strong> · ${esc(t.title)}<div class="chips"><span class="pill ${cls}">${label}</span>${statusPill(t)}${t.emailError ? `<span class="small muted">${esc(t.emailError)}</span>` : ''}</div></div>
+          <div class="chips">${whatsappLink(t)}${retry ? `<button class="btn" data-act="retry-email" data-id="${esc(t.id)}">إعادة إرسال الإيميل</button>` : ''}</div></div>`;
+      }).join('') : '<p class="muted small">لم تُرسل مهام بعد.</p>'}
+    </section>`;
+}
+
+const whoSub = e => `${esc(e.title || '')}${companyWide() ? ` · ${esc(deptNameOf(e))}` : ''}`;
+function viewWeek() {
+  const team = reportTeam();
+  if (!visibleWorkers().length) return viewEmptyTeam();
+  const start = S.week, thu = addDays(start, 4), end = addDays(start, 6), t = today();
+  const closed = t > thu;
+  const isCurrent = weekStart(t) === start;
+  const rows = team.map(e => {
+    const tasks = tasksFor(e.id);
+    const plan = weekSet(tasks, start);
+    const planDone = plan.filter(x => x.doneDate && x.doneDate <= end);
+    const left = plan.filter(x => !(x.doneDate && x.doneDate <= end));
+    const achieved = tasks.filter(x => x.doneDate && x.doneDate >= start && x.doneDate <= end);
+    const timely = planDone.filter(onTime).length;
+    const key = 'w:' + e.id;
+    return `<details data-key="${key}" ${S.openDetails.has(key) ? 'open' : ''}>
+      <summary class="row"><div class="who"><strong>${esc(e.name)}</strong><span class="muted small">${whoSub(e)}</span></div>
+        <div class="meter" role="img" aria-label="أنجز ${planDone.length} من ${plan.length}"><span style="width:${plan.length ? Math.round(100 * planDone.length / plan.length) : 0}%"></span></div>
+        <div class="stats"><span class="stat"><b>${plan.length}</b>مخطط</span><span class="stat"><b>${planDone.length}</b>منجز</span><span class="stat"><b>${timely}</b>في الموعد</span><span class="stat ${left.length && closed ? 'hot' : ''}"><b>${left.length}</b>${closed ? 'مرحّل' : 'متبقي'}</span></div></summary>
+      <div class="detail two">
+        <div><h3>خطة الأسبوع</h3>${plan.length ? `<ul class="mini">${plan.map(x => `<li><span>${esc(x.title)}</span>${statusPill(x)}${projectTag(x)}</li>`).join('')}</ul>` : '<p class="muted small">لا توجد خطة مسجلة.</p>'}</div>
+        <div><h3>حصيلة الأسبوع</h3>${achieved.length ? `<ul class="mini">${achieved.map(x => `<li><span>${esc(x.title)}</span>${projectTag(x)}${onTime(x) ? '' : '<span class="pill p-stale">بعد الموعد</span>'}</li>`).join('')}</ul>` : '<p class="muted small">لا يوجد إنجاز مسجل بعد.</p>'}</div>
+      </div></details>`;
+  }).join('');
+  const sameMonth = monthOf(start) === monthOf(thu);
+  const range = `${fmt(start, sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'long' })} – ${fmt(thu, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  return `<div class="nav"><button class="btn" data-act="week" data-delta="-7">الأسبوع السابق</button><strong class="num">${range}</strong><button class="btn" data-act="week" data-delta="7" ${isCurrent ? 'disabled' : ''}>الأسبوع التالي</button>${isCurrent ? '<span class="pill p-doing">هذا الأسبوع</span>' : ''}</div>
+    ${reportFilter()}
+    <p class="muted">هذا التقرير يتكوّن تلقائياً من تحديثات الموظفين: الخطة من بداية الأسبوع، والحصيلة حتى نهايته. افتح أي صف لرؤية المهام.</p>
+    ${team.length ? `<div class="rows">${rows}</div>` : '<div class="empty">لا يوجد موظفون في هذا القسم.</div>'}`;
+}
+
+function viewMonth() {
+  const team = reportTeam();
+  if (!visibleWorkers().length) return viewEmptyTeam();
+  const m = S.month, stats = team.map(e => ({ e, s: monthStats(tasksFor(e.id), m) }));
+  const max = Math.max(1, ...stats.map(x => x.s.done.length));
+  const total = stats.reduce((n, x) => n + x.s.done.length, 0);
+  const rows = stats.map(({ e, s }) => {
+    const key = 'm:' + e.id;
+    const projects = Object.entries(s.projects).sort((a, b) => b[1] - a[1]);
+    return `<details data-key="${key}" ${S.openDetails.has(key) ? 'open' : ''}>
+      <summary class="row"><div class="who"><strong>${esc(e.name)}</strong><span class="muted small">${whoSub(e)}</span></div>
+        <div class="bar"><div class="track"><div class="fill" style="width:${Math.round(100 * s.done.length / max)}%;${s.done.length ? 'min-width:3px' : ''}" title="منجز: ${s.done.length}"></div></div><span class="num">${s.done.length}</span></div>
+        <div class="stats"><span class="stat"><b>${s.daily}</b>يومية</span><span class="stat"><b>${s.weekly}</b>أسبوعية</span><span class="stat"><b>${s.timely == null ? '—' : s.timely + '%'}</b>في الموعد</span><span class="stat"><b>${s.activeDays}</b>أيام إنجاز</span><span class="stat ${s.unfinished.length ? 'hot' : ''}"><b>${s.unfinished.length}</b>لم تكتمل</span></div></summary>
+      <div class="detail two">
+        <div><h3>حسب المشروع</h3>${projects.length ? `<ul class="mini">${projects.map(([p, n]) => `<li><span class="num"><b>${n}</b></span><span>${esc(p)}</span></li>`).join('')}</ul>` : '<p class="muted small">لا يوجد.</p>'}</div>
+        <div><h3>لم تكتمل</h3>${s.unfinished.length ? `<ul class="mini">${s.unfinished.map(x => `<li><span>${esc(x.title)}</span>${latePill(x)}</li>`).join('')}</ul>` : '<p class="muted small">لا يوجد.</p>'}</div>
+      </div></details>`;
+  }).join('');
+  const isCurrent = m === monthOf(today());
+  return `<div class="nav"><button class="btn" data-act="month" data-delta="-1">الشهر السابق</button><strong class="num">${esc(fmt(m + '-01', { month: 'long', year: 'numeric' }))}</strong><button class="btn" data-act="month" data-delta="1" ${isCurrent ? 'disabled' : ''}>الشهر التالي</button><span class="muted small">إجمالي المنجز: <b class="num">${total}</b></span></div>
+    ${reportFilter()}
+    ${team.length ? `<div class="rows">${rows}</div>` : '<div class="empty">لا يوجد موظفون في هذا القسم.</div>'}`;
+}
+
+function viewMine() {
+  const mine = me();
+  return mine ? viewEmployee(mine, false) : viewToday();
+}
+function pickForm() {
+  const taken = e => e.userId && e.userId !== S.uid;
+  return `<form class="notice" data-form="pick"><span>اختر اسمك عشان تظهر لك صفحتك:</span><span class="chips"><select id="pick-emp" required><option value="">اسمي…</option>${activeTeam().filter(e => !taken(e)).map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(ROLES[roleOf(e)])})</option>`).join('')}</select><button class="btn primary">هذا أنا</button>${S.isOwner ? '<button type="button" class="btn" data-act="watch">لاحقاً</button>' : ''}</span></form>`;
+}
+function reportFilter() {
+  if (!companyWide()) return '';
+  const none = workers().some(e => !deptIdOf(e));
+  return `<label class="field report-filter">القسم<select id="report-dept" data-report-filter="1"><option value="">كل الأقسام</option>${activeDepts().map(d => `<option value="${esc(d.id)}" ${S.reportDept === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}${none ? `<option value="_none" ${S.reportDept === '_none' ? 'selected' : ''}>بدون قسم</option>` : ''}</select></label>`;
+}
+
+/* ---------- Daily report ---------- */
+const dailyId = (deptId, date) => `${deptId}_${date}`;
+const dailyRecipients = () => activeTeam().filter(e => ['gm', 'hr'].includes(roleOf(e)) && (!me() || e.id !== me().id));
+function buildDailyPeople(deptId) {
+  const t = today();
+  const brief = x => ({ title: x.title, project: x.project || '' });
+  return deptWorkers(deptId).map(e => {
+    const tasks = tasksFor(e.id);
+    return {
+      id: e.id, name: e.name, title: e.title || '',
+      done: tasks.filter(x => x.doneDate === t).map(brief),
+      doing: tasks.filter(x => x.status === 'doing' && !isLate(x)).map(brief),
+      late: tasks.filter(x => isLate(x) && x.status !== 'blocked').map(x => ({ ...brief(x), dueDate: x.dueDate })),
+      blocked: tasks.filter(x => x.status === 'blocked').map(x => ({ ...brief(x), note: x.note || '' })),
+    };
+  });
+}
+const DAILY_KINDS = [['done', 'أنجز', 'p-done'], ['doing', 'قيد التنفيذ', 'p-doing'], ['late', 'متأخرة', 'p-late'], ['blocked', 'متعطلة', 'p-blocked']];
+const dailyTotals = people => Object.fromEntries(DAILY_KINDS.map(([k]) => [k, people.reduce((n, p) => n + p[k].length, 0)]));
+const dailyStats = totals => `<div class="stats">${DAILY_KINDS.map(([k, l]) => `<span class="stat ${(k === 'late' || k === 'blocked') && totals[k] ? 'hot' : ''}"><b>${totals[k]}</b>${l}</span>`).join('')}</div>`;
+function dailyPeopleHtml(people) {
+  return people.map(p => {
+    const items = DAILY_KINDS.flatMap(([k, l, cls]) => p[k].map(x => `<li><span class="pill ${cls}">${l}</span><span>${esc(x.title)}</span>${x.project ? `<span class="tag">${esc(x.project)}</span>` : ''}${x.note ? `<span class="t-note">${esc(x.note)}</span>` : ''}</li>`));
+    return `<div><h3>${esc(p.name)} <span class="muted small">${esc(p.title)}</span></h3>${items.length ? `<ul class="mini">${items.join('')}</ul>` : '<p class="muted small">لا توجد مهام مسجلة.</p>'}</div>`;
+  }).join('');
+}
+function dailyCompose(deptId) {
+  const people = buildDailyPeople(deptId);
+  const sent = S.daily.get(dailyId(deptId, today()));
+  const to = dailyRecipients();
+  const noEmail = to.filter(e => !(S.contacts.get(e.id) || {}).email);
+  return `<section class="panel"><h2>تقريـــر اليـــوم: ${esc(deptNameOf(me()))}</h2>
+      ${dailyStats(dailyTotals(people))}
+      <div class="detail two">${dailyPeopleHtml(people)}</div>
+      <form class="form-grid" data-form="daily">
+        <label class="field wide">ملاحظات المسؤول<input type="text" id="daily-note" placeholder="اختياري" value="${esc(sent ? sent.note : '')}"></label>
+        <button class="btn primary" ${S.sendingDaily ? 'disabled' : ''}>${S.sendingDaily ? 'جارٍ الإرسال…' : sent ? 'إعادة إرسال التقرير' : 'إرسال التقرير'}</button>
+      </form>
+      <p class="muted small">يوصل إلى: ${to.length ? to.map(e => esc(e.name)).join('، ') : 'لا يوجد مدير عام أو موارد بشرية مسجلين'}${sent ? ` · آخر إرسال: ${esc(whenText(sent.sentAt))}` : ''}</p>
+      ${!S.demo && noEmail.length ? `<div class="notice warn">لا يوجد إيميل مسجل لـ ${noEmail.map(e => esc(e.name)).join('، ')}. التقرير يظهر لهم في الصفحة، لكن ما يوصلهم إيميل.</div>` : ''}
+    </section>`;
+}
+function dailyRow(d, date) {
+  const r = S.daily.get(dailyId(d.id, date));
+  if (!r) return `<div class="row"><div class="who"><strong>${esc(d.name)}</strong><span class="muted small">المسؤول: ${esc((headOf(d.id) || {}).name || 'لم يحدد')}</span></div><span class="pill p-stale">لم يُرسل</span></div>`;
+  const key = 'd:' + r.id;
+  const emails = (r.emails || []).map(x => { const st = EMAIL_STATUS[x.status] || EMAIL_STATUS.pending; return `<span class="pill ${st[0]}">${esc(x.name)}: ${esc(st[1])}</span>`; }).join('');
+  return `<details data-key="${esc(key)}" ${S.openDetails.has(key) ? 'open' : ''}>
+      <summary class="row"><div class="who"><strong>${esc(d.name)}</strong><span class="muted small">من ${esc(r.senderName)} · ${esc(whenText(r.sentAt))}</span></div>${dailyStats(r.totals)}</summary>
+      ${r.note ? `<p class="stat-note"><b>ملاحظات المسؤول:</b> ${esc(r.note)}</p>` : ''}
+      <div class="detail two">${dailyPeopleHtml(r.people)}</div>
+      ${emails ? `<div class="chips">${emails}</div>` : ''}
+    </details>`;
+}
+function viewDaily() {
+  const own = me() && leadsDept(me()) ? deptIdOf(me()) : '';
+  const depts = companyWide() ? activeDepts().filter(d => headOf(d.id)) : own ? [deptById(own)] : [];
+  const date = S.dailyDate, isToday = date === today();
+  const count = depts.filter(d => S.daily.has(dailyId(d.id, date))).length;
+  return `${own && writable() ? dailyCompose(own) : ''}
+    <section><h2>التقاريـــر اليوميـــة</h2>
+      <div class="nav"><button class="btn" data-act="daily-day" data-delta="-1">اليوم السابق</button><strong class="num">${esc(fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</strong><button class="btn" data-act="daily-day" data-delta="1" ${isToday ? 'disabled' : ''}>اليوم التالي</button><span class="pill ${count === depts.length && count ? 'p-done' : 'p-stale'}">وصل ${count} من ${depts.length}</span></div>
+      ${depts.length ? `<div class="rows">${depts.map(d => dailyRow(d, date)).join('')}</div>` : '<div class="empty">لا توجد أقسام بعد.</div>'}
+    </section>`;
+}
+
+/* ---------- Review checklists ---------- */
+const doneOn = date => S.tasks.filter(x => x.status === 'done' && x.doneDate === date);
+const reviewLevel = () => mode() === 'gm' ? 'gm' : me() && leadsDept(me()) && deptIdOf(me()) ? 'head' : '';
+function reviewProgress(label, n, total) {
+  const pct = total ? Math.round(n / total * 100) : 0;
+  return `<div class="rv-prog${total && n === total ? ' full' : ''}"><span>${label}</span><div class="meter"><span style="width:${pct}%"></span></div><span class="num">${n}/${total}</span></div>`;
+}
+function reviewItem(t, level, withEmp) {
+  const r = t[level + 'Review'];
+  const check = writable()
+    ? `<button class="check" data-act="review" data-id="${esc(t.id)}" aria-pressed="${!!r}" aria-label="${r ? 'إلغاء المراجعة' : 'تمت المراجعة'}: ${esc(t.title)}">✓</button>`
+    : `<span class="check" aria-hidden="true" style="text-align:center">✓</span>`;
+  const emp = S.team.find(e => e.id === t.employeeId);
+  let head = '';
+  if (level === 'gm') head = !needsHeadReview(emp) ? `<span class="pill p-todo">${leadsDept(emp) ? 'مهمة مسؤول القسم' : 'تُعتمد من المدير العام مباشرة'}</span>`
+    : t.headReview ? `<span class="pill p-done">راجعها ${esc(t.headReview.name)}</span>` : '<span class="pill p-stale">بانتظار مراجعة المسؤول</span>';
+  return `<li class="task${r ? ' rv-on' : ''}">${check}<div><div class="t-title">${esc(t.title)}</div><div class="t-meta">${withEmp ? `<span class="tag"><b>${esc(memberName(t.employeeId))}</b></span>` : ''}${projectTag(t)}${onTime(t) ? '' : '<span class="pill p-late">تأخرت عن موعدها</span>'}${head}${r ? `<span class="tag">✓ ${esc(r.name)} · ${esc(whenText(r.at))}</span>` : ''}</div></div></li>`;
+}
+const reviewAllBtn = (list, level, label) => {
+  const left = list.filter(x => !x[level + 'Review']);
+  return writable() && left.length ? `<div><button class="btn primary" data-act="review-all" data-ids="${esc(left.map(x => x.id).join(','))}">${label} (${left.length})</button></div>` : '';
+};
+function reviewHeadItem(t) {
+  const r = t.headReview, id = esc(t.id);
+  let actions = '';
+  if (writable() && r) actions = `<button class="btn" data-act="review" data-id="${id}">تراجع</button>`;
+  else if (writable() && S.returning !== t.id) actions = `<button class="btn primary" data-act="review" data-id="${id}">منجزة ✓</button><button class="btn" data-act="ask-return" data-id="${id}">غير منجزة</button>`;
+  const form = S.returning === t.id
+    ? `<form class="inline-form" data-form="return" data-id="${id}"><input type="text" id="return-${id}" placeholder="وش الملاحظة على المهمة؟ (اختياري، توصل للموظف)"><button class="btn danger">إرجاع للموظف</button><button type="button" class="btn" data-act="cancel-return">إلغاء</button></form>`
+    : '';
+  return `<li class="task${r ? ' rv-on' : ''}"><span class="check" aria-hidden="true" style="text-align:center">✓</span><div><div class="t-title">${esc(t.title)}</div><div class="t-meta"><span class="tag">أُنجزت: ${esc(fmt(t.doneDate, { weekday: 'long', day: 'numeric', month: 'short' }))}</span>${projectTag(t)}${onTime(t) ? '' : '<span class="pill p-late">تأخرت عن موعدها</span>'}${r ? `<span class="pill p-done">اعتمدتها ${esc(whenText(r.at))}</span>` : ''}</div></div><div class="t-actions">${actions}</div>${form}</li>`;
+}
+function reviewHead(deptId) {
+  const team = deptWorkers(deptId).filter(e => e.id !== me().id);
+  const done = S.tasks.filter(x => x.status === 'done' && team.some(e => e.id === x.employeeId)).sort((a, b) => (a.doneDate < b.doneDate ? 1 : -1));
+  const pending = done.filter(x => !x.headReview);
+  const reviewed = done.filter(x => x.headReview && iso(new Date(x.headReview.at)) === today());
+  const byEmp = list => team.map(e => [e, list.filter(x => x.employeeId === e.id)]).filter(([, l]) => l.length)
+    .map(([e, l]) => `<div><h3>${esc(e.name)} <span class="muted small">${esc(e.title || '')}</span></h3><ul class="tasks">${l.map(reviewHeadItem).join('')}</ul></div>`).join('');
+  return `<section class="panel"><h2>مهـــام منجـــزة بانتظـــار مراجعتـــك <span class="pill ${pending.length ? 'p-stale' : 'p-done'}">${pending.length}</span></h2>
+      <p class="muted small">تأكد من كل مهمة: «منجزة» تعتمدها وتوصل للمدير العام، و«غير منجزة» ترجعها للموظف في مهامه ويوصله إيميل بملاحظتك.</p>
+      ${pending.length ? `<div class="two">${byEmp(pending)}</div>` : '<div class="empty">ما فيه مهام منجزة تنتظر مراجعتك.</div>'}
+      ${reviewAllBtn(pending, 'head', 'اعتماد الكل كمنجزة')}
+    </section>
+    ${reviewed.length ? `<section class="panel"><h2>اعتمدتهـــا اليـــوم <span class="pill p-done">${reviewed.length}</span></h2><div class="two">${byEmp(reviewed)}</div></section>` : ''}`;
+}
+function reviewGm(date) {
+  const done = doneOn(date);
+  const deptOfTask = t => deptIdOf(S.team.find(e => e.id === t.employeeId));
+  const groups = activeDepts().map(d => [d, done.filter(x => deptOfTask(x) === d.id)]);
+  const none = done.filter(x => !deptOfTask(x));
+  if (none.length) groups.push([{ id: '', name: 'بدون قسم' }, none]);
+  const withWork = groups.filter(([, l]) => l.length), idle = groups.filter(([, l]) => !l.length);
+  const sum = { all: done.length, head: done.filter(x => x.headReview).length, gm: done.filter(x => x.gmReview).length };
+  return `<div class="stats"><span class="stat"><b>${sum.all}</b>مهام منجزة</span><span class="stat"><b>${sum.head}</b>راجعها المسؤولون</span><span class="stat"><b>${sum.gm}</b>اعتمدتها</span><span class="stat ${sum.all - sum.gm ? 'hot' : ''}"><b>${sum.all - sum.gm}</b>بانتظار اعتمادك</span></div>
+    ${withWork.map(([d, l]) => {
+      const n = l.filter(x => x.gmReview).length, h = headOf(d.id);
+      return `<section class="panel rv-dept${n === l.length ? ' full' : ''}"><div class="rv-top"><h2>${esc(d.name)}</h2><span class="muted small">المسؤول: ${esc(h ? h.name : 'لم يحدد')}</span></div>
+        ${reviewProgress('راجعها المسؤول', l.filter(x => x.headReview || !needsHeadReview(S.team.find(e => e.id === x.employeeId))).length, l.length)}
+        ${reviewProgress('اعتمدتها', n, l.length)}
+        <ul class="tasks">${l.map(t => reviewItem(t, 'gm', true)).join('')}</ul>
+        ${reviewAllBtn(l, 'gm', 'اعتماد كل مهام ' + esc(d.name))}
+      </section>`;
+    }).join('') || '<div class="empty">ما فيه مهام منجزة في هذا اليوم.</div>'}
+    ${idle.length ? `<p class="muted small">ما فيه إنجاز مسجل في: ${idle.map(([d]) => esc(d.name)).join('، ')}</p>` : ''}`;
+}
+function viewReview() {
+  const date = S.revDate, isToday = date === today(), level = reviewLevel();
+  if (level === 'head') return reviewHead(deptIdOf(me()));
+  return `<div class="nav"><button class="btn" data-act="rev-day" data-delta="-1">اليوم السابق</button><strong class="num">${esc(fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</strong><button class="btn" data-act="rev-day" data-delta="1" ${isToday ? 'disabled' : ''}>اليوم التالي</button></div>
+    ${level === 'gm' ? reviewGm(date) : ''}`;
+}
+
+/* ---------- Downloadable PDF report ---------- */
+const canReport = e => ['gm', 'hr', 'owner'].includes(mode()) || (!!me() && leadsDept(me()) && !!deptIdOf(e) && deptIdOf(me()) === deptIdOf(e));
+const DL_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 12v3h12v-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const REPORT_KINDS = [['day', 'تقرير اليوم'], ['week', 'تقرير الأسبوع']];
+const reportBtns = e => canReport(e)
+  ? `<div class="dl-row">${REPORT_KINDS.map(([k, l]) => `<button class="btn dl" data-act="report" data-id="${esc(e.id)}" data-kind="${k}" ${S.reporting ? 'disabled' : ''}>${DL_ICON}${S.reporting === e.id + k ? 'جارٍ التجهيز…' : l}</button>`).join('')}</div>`
+  : '';
+// Each department's weekly indicators, filled automatically from task titles: the first matching
+// indicator wins, and the one without a pattern takes everything else.
+const KPI_SETS = [
+  { match: /مبيعات/, items: [
+    { key: 'lead', label: 'تأهيل عملاء جدد', weight: 20, re: /عميل جديد|عملاء جدد|عملاء جُدد|تأهيل|استهداف/ },
+    { key: 'visit', label: 'زيارات ميدانية', weight: 20, target: 3, re: /زيارة|زيارات|ميداني/ },
+    { key: 'offer', label: 'عروض فنية ومالية', weight: 20, target: 3, re: /عرض|عروض|تسعير/ },
+    { key: 'other', label: 'مهام أخرى' },
+  ] },
+  { match: /مشاريع/, items: [
+    { key: 'meet', label: 'اجتماعات أو زيارات ميدانية', re: /اجتماع|زيارة|زيارات|ميداني|محضر/ },
+    { key: 'offer', label: 'عروض فنية وتسعير', re: /عرض|عروض|تسعير/ },
+    { key: 'supplier', label: 'استقطاب موردين', re: /مورد|موردين|توريد/ },
+    { key: 'other', label: 'مهام أخرى أو تواصل مع العميل' },
+  ] },
+  { match: /استوديو|ستوديو|تصميم|تصاميم/, items: [
+    { key: 'meet', label: 'اجتماعات تم حضورها', re: /اجتماع/ },
+    { key: 'revision', label: 'تعديلات لمشاريع سابقة', re: /تعديل|تعديلات/ },
+    { key: 'new', label: 'مشاريع جديدة' },
+  ] },
+];
+const kpiSet = e => (KPI_SETS.find(s => s.match.test(deptNameOf(e))) || {}).items || null;
+const kpiOf = (items, t) => { const text = `${t.title} ${t.details || ''}`; return items.find(k => k.re && k.re.test(text)) || items.find(k => !k.re); };
+function barChart(rows) {
+  const max = Math.max(1, ...rows.map(r => Math.max(r.value, r.target || 0)));
+  return `<div class="rp-bars">${rows.map(r => `<div class="rp-bar"><span class="rp-bar-l">${esc(r.label)}</span><span class="rp-bar-t"><i style="width:${100 * r.value / max}%"></i>${r.target ? `<b style="inset-inline-start:${100 * r.target / max}%"></b>` : ''}</span><span class="rp-bar-v">${r.value}${r.target ? ` من ${r.target}` : ''}</span></div>`).join('')}</div>`;
+}
+function dayColumns(days, counts) {
+  const max = Math.max(1, ...counts);
+  return `<div class="rp-cols">${days.map((s, i) => `<div class="rp-col"><span class="rp-col-v">${counts[i]}</span><span class="rp-col-b"><i style="height:${100 * counts[i] / max}%"></i></span><span>${DAY_NAMES[i]}<br><span class="rp-muted">${esc(fmt(s, { day: 'numeric', month: 'short' }))}</span></span></div>`).join('')}</div>`;
+}
+function stackBar(parts) {
+  const total = parts.reduce((n, p) => n + p.value, 0);
+  return `<div class="rp-stack">${parts.filter(p => p.value).map(p => `<i style="width:${100 * p.value / total}%;background:${p.color}"></i>`).join('')}</div>
+    <div class="rp-legend">${parts.map(p => `<span><i style="background:${p.color}"></i>${p.label}: <b>${p.value}</b></span>`).join('')}</div>`;
+}
+function reportPeriod(kind, date) {
+  if (kind === 'day') return { from: date, to: date, title: 'تقرير الإنجاز اليومي', label: fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) };
+  const from = weekStart(date), thu = addDays(from, 4);
+  return { from, to: addDays(from, 6), title: 'تقرير الإنجاز الأسبوعي', label: `من ${fmt(from, { day: 'numeric', month: 'long' })} إلى ${fmt(thu, { day: 'numeric', month: 'long', year: 'numeric' })}` };
+}
+function reportHtml(e, kind, date) {
+  const p = reportPeriod(kind, date), tasks = tasksFor(e.id), now = new Date();
+  const done = tasks.filter(x => x.doneDate && x.doneDate >= p.from && x.doneDate <= p.to).sort((a, b) => (a.doneDate < b.doneDate ? -1 : 1));
+  const planned = tasks.filter(x => x.dueDate >= p.from && x.dueDate <= p.to);
+  const plannedDone = planned.filter(x => x.doneDate && x.doneDate <= p.to);
+  const doing = tasks.filter(x => x.status === 'doing' && !isLate(x));
+  const late = tasks.filter(x => isLate(x) && x.status !== 'blocked');
+  const blocked = tasks.filter(x => x.status === 'blocked');
+  const upcoming = tasks.filter(x => x.status === 'todo' && !isLate(x)).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1));
+  const timely = done.filter(onTime).length;
+  const pct = (a, b) => (b ? Math.round(100 * a / b) + '%' : '—');
+  const d = s => `<span class="rp-nw">${esc(fmt(s, { day: 'numeric', month: 'short', year: 'numeric' }))}</span>`;
+  const lateBy = (from, to) => `<span class="rp-bad">تأخرت ${dayWord(daysBetween(from, to))}</span>`;
+  const head = headOf(deptIdOf(e));
+  const selfLead = leadsDept(e) || !head;
+  const en = (ar, latin) => `${esc(ar || '—')}${latin ? `<br><span class="rp-muted" dir="ltr">${esc(latin)}</span>` : ''}`;
+  const table = (cols, rows, empty) => rows.length
+    ? `<table><thead><tr><th style="width:28px">م</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : `<div class="rp-none">${empty}</div>`;
+  const kpis = [
+    ['lead', done.length, 'مهام منجزة'],
+    ['', pct(timely, done.length), 'في الموعد'],
+    ...(kind === 'week' ? [['', pct(plannedDone.length, planned.length), `إنجاز الخطة (${plannedDone.length}/${planned.length})`]] : []),
+    ['', doing.length, 'قيد التنفيذ'],
+    [late.length ? 'hot' : '', late.length, 'متأخرة'],
+    [blocked.length ? 'hot' : '', blocked.length, 'متعطلة'],
+  ];
+  const days = kind === 'week' ? [0, 1, 2, 3, 4].map(i => addDays(p.from, i)) : [];
+  const logo = document.getElementById('cpd-logo');
+  const ref = `CPD-${kind === 'day' ? 'D' : 'W'}-${p.from.replace(/-/g, '')}-${String(e.id).slice(-4).toUpperCase()}`;
+  const week = kind === 'week';
+  const kpi = kpiSet(e);
+  const kpiRows = kpi ? kpi.map(k => ({ ...k, target: week ? k.target : null, tasks: done.filter(x => kpiOf(kpi, x).key === k.key) })).map(r => ({ ...r, value: r.tasks.length })) : [];
+  const missed = kpiRows.filter(r => r.target && r.value < r.target);
+  const lateDone = done.length - timely;
+  const openPlanned = planned.length - plannedDone.length;
+  const noun = n => (n === 1 ? 'مهمة واحدة' : n === 2 ? 'مهمتين' : `${n} مهام`);
+  const summary = [
+    `أنجز ${esc(e.name)} ${noun(done.length)} ${week ? 'خلال الأسبوع' : 'خلال اليوم'}${done.length ? `، ${pct(timely, done.length)} منها في موعدها` : ''}.`,
+    kpiRows.some(r => r.value) ? `توزيع الإنجاز على المؤشرات: ${kpiRows.filter(r => r.value).map(r => `${esc(r.label)} (${r.value})`).join('، ')}.` : '',
+    week && kpiRows.some(r => r.target) ? (missed.length ? `لم يتحقق المستهدف الأسبوعي في: ${missed.map(r => `${esc(r.label)} (${r.value} من ${r.target})`).join('، ')}.` : 'تحقق المستهدف الأسبوعي في كل المؤشرات المحددة.') : '',
+    done.length ? `أبرز الإنجازات: ${done.slice(-3).reverse().map(x => esc(x.title)).join('، ')}.` : '',
+    late.length || blocked.length ? `تحتاج متابعة: ${late.length ? noun(late.length) + ' متأخرة' : ''}${late.length && blocked.length ? ' و' : ''}${blocked.length ? noun(blocked.length) + ' متعطلة' : ''}.` : 'لا توجد مهام متأخرة أو متعطلة.',
+  ].filter(Boolean);
+  return `<div class="rp" dir="rtl" lang="ar">
+    <div class="rp-top"><div><div class="rp-co">شركة احتراف الإبداع الفعال</div><div class="rp-sub">نظام متابعة أقسام الشركة</div></div><svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="${logo.getAttribute('viewBox')}" role="img" aria-label="CPD">${logo.innerHTML}</svg></div>
+    <div class="rp-band"><h1>${p.title}</h1><span>${esc(p.label)}</span></div>
+    <div class="rp-body">
+      <h2>بيانات الموظف والتقرير</h2>
+      <table class="rp-meta"><tbody>
+        <tr><th>الموظف</th><td><b>${en(e.name, e.nameEn)}</b></td><th>المسمى الوظيفي</th><td>${en(e.title, e.titleEn)}</td></tr>
+        <tr><th>القسم</th><td>${esc(deptNameOf(e))}</td><th>المسؤول المباشر</th><td>${selfLead ? 'المدير العام' : esc(head ? head.name : '—')}</td></tr>
+        <tr><th>فترة التقرير</th><td>${esc(p.label)}</td><th>تاريخ الإصدار</th><td>${esc(new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(now))}</td></tr>
+        <tr><th>صادر بواسطة</th><td>${esc(me() ? `${me().name} (${ROLES[roleOf(me())]})` : '—')}</td><th>رقم التقرير</th><td dir="ltr" style="text-align:right">${ref}</td></tr>
+      </tbody></table>
+      <h2>ملخص الأداء</h2>
+      <div class="rp-kpis">${kpis.map(([c, v, l]) => `<div class="rp-kpi ${c}"><b>${v}</b>${l}</div>`).join('')}</div>
+      <h2>${week ? 'ملخص الأسبوع وأبرز النتائج' : 'ملخص اليوم'}</h2>
+      <div class="rp-summary">${summary.map(s => `<p>${s}</p>`).join('')}</div>
+      ${kpiRows.length ? `<h2>مؤشرات ${esc(deptNameOf(e))}</h2>
+      <div class="rp-chart">${barChart(kpiRows)}<div class="rp-cap">${week && kpiRows.some(r => r.target) ? 'الخط الداكن يمثل المستهدف الأسبوعي. ' : ''}تُصنَّف المهام المنجزة على المؤشرات تلقائياً من عنوانها وتفاصيلها.</div></div>` : ''}
+      ${week ? `<div class="rp-two">
+        <div><h2>الإنجاز حسب أيام الأسبوع</h2><div class="rp-chart">${dayColumns(days, days.map(s => done.filter(x => x.doneDate === s).length))}</div></div>
+        <div><h2>الالتزام بخطة الأسبوع</h2><div class="rp-chart">${planned.length ? stackBar([
+          { label: 'أُنجزت في موعدها', value: plannedDone.filter(onTime).length, color: '#97BB51' },
+          { label: 'أُنجزت بعد الموعد', value: plannedDone.length - plannedDone.filter(onTime).length, color: '#E0A526' },
+          { label: 'لم تُنجز بعد', value: openPlanned, color: '#B3261E' },
+        ]) : '<span class="rp-muted">لا توجد مهام مخططة لهذا الأسبوع.</span>'}<div class="rp-cap">المهام المخططة: مهام موعد تسليمها داخل الأسبوع (${planned.length}).${lateDone ? ` أُنجزت ${noun(lateDone)} بعد موعدها خلال الفترة.` : ''}</div></div></div>
+      </div>` : ''}
+      <h2>المهام المنجزة خلال الفترة (${done.length})</h2>
+      ${table(['المهمة', 'المشروع', 'تاريخ الإنجاز', 'موعد التسليم', 'الالتزام', 'مراجعة المسؤول', 'اعتماد المدير العام'], done.map(x => [
+        `<b>${esc(x.title)}</b>${x.details ? `<br><span class="rp-muted">${esc(x.details)}</span>` : ''}${kpi ? `<br><span class="rp-muted">المؤشر: ${esc(kpiOf(kpi, x).label)}</span>` : ''}`,
+        esc(x.project || '—'), d(x.doneDate), d(x.dueDate),
+        onTime(x) ? '<span class="rp-ok">في الموعد</span>' : lateBy(x.dueDate, x.doneDate),
+        x.headReview ? `<span class="rp-ok">اعتمدها ${esc(x.headReview.name)}</span>` : selfLead ? '<span class="rp-muted">لا تنطبق</span>' : '<span class="rp-muted">بانتظار المراجعة</span>',
+        x.gmReview ? '<span class="rp-ok">معتمدة</span>' : '<span class="rp-muted">بانتظار الاعتماد</span>',
+      ]), 'لا توجد مهام منجزة مسجلة في هذه الفترة.')}
+      <h2>المهام قيد التنفيذ (${doing.length})</h2>
+      ${table(['المهمة', 'المشروع', 'موعد التسليم', 'ملاحظة'], doing.map(x => [
+        `<b>${esc(x.title)}</b>`, esc(x.project || '—'), d(x.dueDate),
+        x.returned ? `<span class="rp-bad">أُرجعت من ${esc(x.returned.name)}${x.returned.reason ? ': ' + esc(x.returned.reason) : ''}</span>` : '—',
+      ]), 'لا توجد مهام قيد التنفيذ.')}
+      <h2>المهام المتأخرة والمتعطلة (${late.length + blocked.length})</h2>
+      ${table(['المهمة', 'المشروع', 'موعد التسليم', 'الحالة', 'السبب'], [...late, ...blocked].map(x => [
+        `<b>${esc(x.title)}</b>`, esc(x.project || '—'), d(x.dueDate),
+        x.status === 'blocked' ? '<span class="rp-bad">متعطلة</span>' : lateBy(x.dueDate, today()),
+        esc(x.status === 'blocked' ? x.note || '—' : '—'),
+      ]), 'لا توجد مهام متأخرة أو متعطلة.')}
+      <h2>المهام القادمة (${upcoming.length})</h2>
+      ${table(['المهمة', 'المشروع', 'موعد التسليم'], upcoming.map(x => [`<b>${esc(x.title)}</b>`, esc(x.project || '—'), d(x.dueDate)]), 'لا توجد مهام قادمة مسجلة.')}
+      <h2>ملاحظات المسؤول المباشر</h2>
+      <div class="rp-notes"></div>
+      <div class="rp-sign"><div>توقيع المسؤول المباشر</div><div>الموارد البشرية</div><div>اعتماد المدير العام</div></div>
+    </div>
+    <div class="rp-foot"><span>تقرير صادر آلياً من نظام متابعة أقسام CPD. حالة المهام المفتوحة كما هي وقت الإصدار.</span><span dir="ltr">${ref}</span></div>
+  </div>`;
+}
+let pdfLib = null;
+const loadPdfLib = () => pdfLib || (pdfLib = new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload = () => (window.jspdf ? ok(window.jspdf.jsPDF) : fail());
+  s.onerror = () => { pdfLib = null; fail(); };
+  document.head.appendChild(s);
+}));
+const reportCss = () => [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+  .filter(r => r.selectorText && /\.rp\b|\.rp-(?!host)/.test(r.selectorText)).map(r => r.cssText).join('\n');
+// The browser lays the sheet out itself (inside an SVG foreignObject), so Arabic shaping and word spacing stay exact.
+async function sheetCanvas(wrap, scale) {
+  const el = wrap.querySelector('.rp'), w = el.offsetWidth, h = el.offsetHeight;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = w * scale; c.height = h * scale;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return { c, w, h };
+}
+async function buildPdf(wrap, title) {
+  const JsPDF = await loadPdfLib();
+  const scale = 2, { c, w, h } = await sheetCanvas(wrap, scale);
+  const el = wrap.querySelector('.rp'), top0 = el.getBoundingClientRect().top;
+  const at = sel => [...el.querySelectorAll(sel)].map(n => n.getBoundingClientRect().top - top0);
+  const heads = at('h2');
+  const breaks = at('tr, h2, .rp-kpis, .rp-summary, .rp-chart, .rp-two, .rp-none, .rp-notes, .rp-sign, .rp-foot').filter(b => !heads.some(t => b > t && b - t < 48)).sort((a, b) => a - b);
+  const pxPerMm = w / 210, pageH = 297 * pxPerMm, margin = 10 * pxPerMm;
+  const pdf = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+  pdf.setProperties({ title });
+  for (let y = 0, page = 0; y < h - 1; page++) {
+    const top = page ? margin : 0;
+    let end = y + pageH - top - margin;
+    if (end >= h) end = h;
+    else { const fit = breaks.filter(b => b > y + 80 && b <= end); if (fit.length) end = fit[fit.length - 1]; }
+    const slice = document.createElement('canvas');
+    slice.width = c.width; slice.height = Math.ceil((end - y) * scale);
+    slice.getContext('2d').drawImage(c, 0, y * scale, c.width, slice.height, 0, 0, c.width, slice.height);
+    if (page) pdf.addPage();
+    pdf.addImage(slice.toDataURL('image/jpeg', 0.92), 'JPEG', 0, top / pxPerMm, 210, (end - y) / pxPerMm);
+    y = end;
+  }
+  return pdf.output('blob');
+}
+async function saveFile(filename, blob) {
+  const dl = S.dlCap ? await S.dlCap : null;
+  if (dl) {
+    try { await dl.save({ filename, data: blob }); toast('تم تحميل التقرير.'); }
+    catch (err) { if (!err || err.code !== 'declined') toast('تعذر تحميل الملف من هذه الصفحة.'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast('تم تحميل التقرير.');
+}
+async function downloadReport(id, kind, date) {
+  const e = S.team.find(x => x.id === id);
+  if (!e || S.reporting || !canReport(e)) return;
+  S.reporting = id + kind; render();
+  const host = document.createElement('div');
+  host.className = 'rp-host';
+  host.innerHTML = `<div class="rp-wrap"><style>${reportCss()}</style>${reportHtml(e, kind, date)}</div>`;
+  document.body.appendChild(host);
+  const name = `${kind === 'day' ? 'تقرير يومي' : 'تقرير أسبوعي'} - ${e.name} - ${kind === 'day' ? date : weekStart(date)}`;
+  try { await saveFile(name + '.pdf', await buildPdf(host.firstElementChild, name)); }
+  catch { toast('تعذر تجهيز التقرير. تأكد من الاتصال بالإنترنت وحاول مرة ثانية.'); }
+  host.remove(); S.reporting = null; render();
+}
+
+/* ---------- Render ---------- */
+function banners() {
+  let out = '';
+  if (!S.demo && S.ready) out += `<div class="notice warn"><span><b>نسخة تجريبية.</b> بياناتها منفصلة عن الصفحة الأصلية، والمهام المكتوب عليها «تجربة» للتجربة فقط.</span><label class="chips">جرّب الصفحة كأنك:<select data-trial-as="1" aria-label="جرّب الصفحة كأنك"><option value="">صاحب الصفحة</option>${activeTeam().map(e => `<option value="${esc(e.id)}" ${me() && me().id === e.id ? 'selected' : ''}>${esc(e.name)} (${esc(ROLES[roleOf(e)])})</option>`).join('')}</select></label></div>`;
+  if (S.demo) out += `<div class="notice"><span><b>نسخة تجريبية مفتوحة.</b> جرّب كل شي براحتك، والتعديلات ما تنحفظ وترجع لما تحدّث الصفحة.</span><label class="chips">شوف الصفحة كأنك:<select data-demo-as="1" aria-label="شوف الصفحة كأنك">${activeTeam().map(e => `<option value="${esc(e.id)}" ${me() && me().id === e.id ? 'selected' : ''}>${esc(e.name)} (${esc(ROLES[roleOf(e)])})</option>`).join('')}</select></label></div>`;
+  if (!S.demo && S.unreachable) out += `<div class="notice warn">تعذر الوصول لبيانات الفريق حالياً. المعروض قد لا يكون آخر تحديث.</div>`;
+  return out;
+}
+function tabsFor(m) {
+  if (m === 'unknown') return [];
+  let tabs;
+  if (m === 'employee') tabs = [['mine', 'مهامي']];
+  else if (m === 'head') tabs = [['today', 'قسمي'], ['review', 'مراجعة الإنجاز'], ['daily', 'التقرير اليومي'], ['week', 'تقرير الأسبوع'], ['month', 'إنتاج الشهر'], ['mine', 'مهامي'], ['send', 'إرسال مهمة']];
+  else {
+    tabs = [['today', 'الأقسام'], ['daily', 'التقارير اليومية'], ['week', 'تقرير الأسبوع'], ['month', 'إنتاج الشهر']];
+    if (reviewLevel()) tabs.splice(1, 0, ['review', m === 'gm' ? 'مراجعة الإنجاز' : 'مراجعة قسمي']);
+    if (m === 'hr' && me() && isWorker(me())) tabs.push(['mine', 'مهامي']);
+    if (m === 'gm' || (m === 'hr' && leadsDept(me()))) tabs.push(['send', 'إرسال مهمة']);
+  }
+  if (canManage()) tabs.push(['manage', 'إدارة الفريق']);
+  return tabs;
+}
+function render() {
+  const app = document.getElementById('app');
+  const saved = {};
+  app.querySelectorAll('input[id], select[id]').forEach(el => {
+    if (el.tagName === 'SELECT' || el.value !== el.defaultValue) saved[el.id] = el.value;
+  });
+  const active = document.activeElement && document.activeElement.id;
+  const sel = active && document.activeElement.selectionStart;
+
+  if (!S.ready && !S.demo) {
+    if (S.unreachable) app.innerHTML = `<div class="notice warn">تعذر الوصول لبيانات الفريق. تأكد من تسجيل الدخول ومن الاتصال بالإنترنت.</div>`;
+    return;
+  }
+  const m = mode();
+  const tabs = tabsFor(m);
+  if (tabs.length && !tabs.some(([k]) => k === S.tab)) { S.tab = tabs[0][0]; S.empId = null; S.dept = null; }
+  const body = m === 'unknown' ? pickForm() : S.tab === 'daily' ? viewDaily() : S.tab === 'review' ? viewReview() :S.tab === 'week' ? viewWeek() : S.tab === 'month' ? viewMonth() : S.tab === 'mine' ? viewMine() : S.tab === 'send' ? viewSend() : S.tab === 'manage' ? viewManage() : viewToday();
+  const t0 = today();
+  const weekNo = Math.ceil((daysBetween(t0.slice(0, 4) + '-01-01', weekStart(t0)) + 1) / 7) + 1;
+  const scope = m === 'head' || m === 'employee' ? deptNameOf(me()) : 'جميع الأقسام';
+  app.className = 'wrap' + (S.entered ? '' : ' enter');
+  S.entered = true;
+  app.innerHTML = `<div class="runner"><span>شركة احتراف الابداع الفعال</span><span>${esc(scope)}</span><span class="num">${t0.slice(0, 4)}</span><span class="num">الأسبوع ${weekNo}</span></div>
+    <header class="top"><div><h1>متابعـــة أقســـام الشركـــة</h1><span class="muted">${esc(fmt(t0, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</span> <span class="live"><i></i>تحديث مباشر</span></div>
+      <svg class="logo" role="img" aria-label="شعار CPD: Creative, Professional, Driven"><use href="#cpd-logo"/></svg></header>
+    ${banners()}
+    ${tabs.length ? `<nav class="tabs">${tabs.map(([k, l]) => `<button class="tab" data-act="tab" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}><span>${l}</span></button>`).join('')}</nav>` : ''}
+    ${body}
+    <footer class="foot"><span>شركة احتراف الابداع الفعال</span><span>CPD</span></footer>`;
+
+  Object.keys(saved).forEach(id => { const el = document.getElementById(id); if (el) el.value = saved[id]; });
+  if (S.assignTo) { const el = document.getElementById('assign-emp'); if (el) el.value = S.assignTo; S.assignTo = null; }
+  if (active) {
+    const el = document.getElementById(active);
+    if (el) { el.focus(); try { if (sel != null) el.setSelectionRange(sel, sel); } catch {} }
+  }
+  if (S.blocking) { const el = document.getElementById('block-' + S.blocking); if (el && active !== el.id) el.focus(); }
+  if (S.returning) { const el = document.getElementById('return-' + S.returning); if (el && active !== el.id) el.focus(); }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+function writeError(e) {
+  const code = e && e.code;
+  if (code === 'invalid_argument') { S.readOnly = true; toast('حسابك للعرض فقط، لذلك لم يُحفظ التعديل. اطلب من صاحب الصفحة صلاحية المساهمة.'); render(); }
+  else if (code === 'quota_exceeded') toast('امتلأت مساحة بيانات الصفحة. احذف مهام قديمة ثم حاول مرة ثانية.');
+  else toast('لم يُحفظ التعديل بسبب مشكلة في الاتصال. حاول مرة ثانية.');
+}
+
+/* ---------- Writes ---------- */
+function rebuild() {
+  const merged = new Map([...S.archive, ...S.open_, ...S.live]);
+  S.tasks = [...merged.values()];
+}
+const stamp = () => ({ updatedAt: new Date().toISOString(), updatedBy: me() ? me().id : null });
+async function createTask(data) {
+  const body = { ...data, status: 'todo', doneDate: null, note: null, createdAt: new Date().toISOString(), createdBy: me() ? me().id : null, ...stamp() };
+  if (S.demo) { const id = 'x' + Date.now(); S.live.set(id, { id, ...body }); rebuild(); render(); return; }
+  try { await S.db.collection('tasks').doc().set(body); } catch (e) { writeError(e); }
+}
+async function patchTask(id, patch, changeLabel) {
+  const body = { ...patch, ...stamp() };
+  const before = S.tasks.find(x => x.id === id);
+  if (S.demo) { S.live.set(id, { ...S.tasks.find(x => x.id === id), ...body }); rebuild(); render(); return true; }
+  try { await S.db.doc('tasks/' + id).update(body); } catch (e) { writeError(e); return false; }
+  if (changeLabel && before) notifyChange(before, changeLabel);
+  return true;
+}
+async function returnTask(id, reason) {
+  const t = S.tasks.find(x => x.id === id);
+  S.returning = null;
+  if (!t || reviewLevel() !== 'head') return render();
+  const returned = { by: me().id, name: me().name, at: new Date().toISOString(), reason };
+  if (!await patchTask(id, { status: 'doing', doneDate: null, headReview: null, gmReview: null, returned })) return;
+  const res = await sendEmail((S.contacts.get(t.employeeId) || {}).email, `مهمة رجعت لك: ${t.title}`,
+    [`رجّع ${me().name} هذه المهمة لك كغير منجزة، وتحتاج تكملها قبل ما تتعلم منجزة:`, t.title, ...(reason ? [`الملاحظة: ${reason}`] : []), `صفحة المتابعة: ${PAGE_URL}`]);
+  const name = memberName(t.employeeId);
+  toast(res.status === 'sent' ? `رجعت المهمة لـ${name} ووصله إيميل.` : `رجعت المهمة لـ${name}. الإيميل: ${EMAIL_STATUS[res.status][1]}${res.error ? ': ' + res.error : ''}`);
+  render();
+}
+async function deleteTask(id) {
+  const before = S.tasks.find(x => x.id === id);
+  if (S.demo) { S.live.delete(id); rebuild(); render(); return; }
+  S.archive.delete(id);
+  try { await S.db.doc('tasks/' + id).delete(); } catch (e) { writeError(e); return; }
+  if (before) notifyChange(before, 'تم حذف المهمة');
+}
+async function saveContact(id, data) {
+  if (S.demo) { S.contacts.set(id, data); render(); return; }
+  try { await S.db.doc('contacts/' + id).set(data); } catch (e) { writeError(e); }
+}
+async function addMember(data, contact) {
+  const order = activeTeam().reduce((n, e) => Math.max(n, e.order || 0), 0) + 1;
+  const body = { ...data, order, active: true, userId: null };
+  if (S.demo) { const id = 'e' + Date.now(); S.team.push({ id, ...body }); S.contacts.set(id, contact); render(); return; }
+  try {
+    const ref = S.db.collection('team').doc();
+    await ref.set(body);
+    await S.db.doc('contacts/' + ref.id).set(contact);
+  } catch (e) { writeError(e); }
+}
+
+/* ---------- Email through the sender's own Gmail connector ---------- */
+function emailErrorText(code) {
+  if (code === 'server_not_connected' || code === 'selection_required') return 'اربط Gmail من إعدادات claude.ai ثم Connectors';
+  if (code === 'needs_reauth') return 'أعد ربط Gmail من إعدادات claude.ai ثم Connectors';
+  if (code === 'approval_required' || code === 'not_in_manifest' || code === 'consent_required') return 'لازم توافق على استخدام Gmail لهذه الصفحة';
+  if (code === 'blocked_by_policy') return 'سياسة المؤسسة تمنع الإرسال من هذا الحساب';
+  if (code === 'not_granted' || code === 'capability_disabled') return 'حسابك لا يدعم الإرسال من هذه الصفحة';
+  if (code === 'tool_error') return 'رفض Gmail الرسالة. تأكد من صحة الإيميل';
+  return '';
+}
+async function sendEmail(to, subject, lines) {
+  if (S.demo) return { status: 'demo' };
+  if (!to) return { status: 'no-email' };
+  if (!S.mcp) return { status: 'unavailable', error: 'حسابك لا يدعم الإرسال من هذه الصفحة' };
+  const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7">${lines.map(l => `<p style="margin:0 0 6px">${esc(l)}</p>`).join('')}</div>`;
+  try {
+    await S.mcp.callTool('Gmail', 'send_message', { to: [to], subject: subject.replace(/\s+/g, ' '), body: lines.join('\n'), htmlBody: html });
+    return { status: 'sent' };
+  } catch (e) {
+    const ambiguous = !e || ['server_unavailable', 'upstream_error', 'cancelled'].includes(e.code) || !emailErrorText(e.code);
+    return ambiguous ? { status: 'unknown' } : { status: 'failed', error: emailErrorText(e.code) };
+  }
+}
+async function emailTask(t) {
+  const to = (S.contacts.get(t.employeeId) || {}).email;
+  const res = await sendEmail(to, `مهمة جديدة: ${t.title}`, taskMessage(t));
+  const patch = { emailStatus: res.status, emailError: res.error || null };
+  if (S.demo) { S.live.set(t.id, { ...S.live.get(t.id), ...patch }); rebuild(); }
+  else { try { await S.db.doc('tasks/' + t.id).update(patch); } catch (e) { writeError(e); } }
+  toast(res.status === 'sent' ? `تم إرسال المهمة وإيميل إلى ${memberName(t.employeeId)}.` : `تم حفظ المهمة. ${EMAIL_STATUS[res.status][1]}${res.error ? ': ' + res.error : ''}`);
+  render();
+}
+async function assignTask(data) {
+  const now = new Date().toISOString();
+  const body = { ...data, cadence: data.dueDate <= today() ? 'day' : 'week', status: 'todo', doneDate: null, note: null, createdAt: now, createdBy: me().id, assignedBy: me().id, emailStatus: 'pending', emailError: null, ...stamp() };
+  let id;
+  if (S.demo) { id = 'x' + Date.now(); S.live.set(id, { id, ...body }); rebuild(); render(); }
+  else {
+    const ref = S.db.collection('tasks').doc();
+    id = ref.id;
+    try { await ref.set(body); } catch (e) { writeError(e); return; }
+  }
+  await emailTask({ id, ...body });
+}
+async function notifyChange(t, label) {
+  if (!canAssign() || !me() || me().id === t.employeeId) return;
+  const to = (S.contacts.get(t.employeeId) || {}).email;
+  const res = await sendEmail(to, `تحديث على مهمتك: ${t.title}`, [`${label} بواسطة ${me().name}:`, t.title, `صفحة المتابعة: ${PAGE_URL}`]);
+  if (res.status !== 'sent') toast(`تم الحفظ. لم يتأكد إرسال إيميل التحديث إلى ${memberName(t.employeeId)}.`);
+}
+function dailyLines(r, deptName) {
+  const lines = [`التقرير اليومي لقسم ${deptName}`, fmt(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), `من: ${r.senderName}`, DAILY_KINDS.map(([k, l]) => `${l}: ${r.totals[k]}`).join(' | ')];
+  r.people.forEach(p => {
+    const items = DAILY_KINDS.flatMap(([k, l]) => p[k].map(x => `- ${l}: ${x.title}${x.note ? ` (${x.note})` : ''}`));
+    if (items.length) lines.push(`${p.name}:`, ...items);
+  });
+  if (r.note) lines.push(`ملاحظات المسؤول: ${r.note}`);
+  lines.push(`صفحة المتابعة: ${PAGE_URL}`);
+  return lines;
+}
+async function sendDaily(note) {
+  const deptId = deptIdOf(me());
+  if (S.sendingDaily || !deptId || !leadsDept(me())) return;
+  const date = today(), id = dailyId(deptId, date), deptName = deptNameOf(me());
+  const people = buildDailyPeople(deptId), to = dailyRecipients();
+  const body = { deptId, date, senderId: me().id, senderName: me().name, note, people, totals: dailyTotals(people), sentAt: new Date().toISOString(), emails: to.map(e => ({ id: e.id, name: e.name, status: 'pending' })), ...stamp() };
+  S.sendingDaily = true; S.dailyDate = date; render();
+  const save = async patch => {
+    if (S.demo) { S.daily.set(id, { id, ...body, ...patch }); return; }
+    await S.db.doc('dailyReports/' + id).set({ ...body, ...patch });
+  };
+  try {
+    await save({});
+    const results = [];
+    for (const e of to) {
+      const res = await sendEmail((S.contacts.get(e.id) || {}).email, `التقرير اليومي: ${deptName} ${date}`, dailyLines(body, deptName));
+      results.push({ id: e.id, name: e.name, status: res.status });
+    }
+    await save({ emails: results });
+    const notSent = results.filter(x => x.status !== 'sent');
+    toast(notSent.length ? `حُفظ التقرير في الصفحة. الإيميل: ${notSent.map(x => `${x.name}: ${EMAIL_STATUS[x.status][1]}`).join('، ')}` : 'تم إرسال التقرير بالإيميل وحفظه في الصفحة.');
+  } catch (e) { writeError(e); }
+  S.sendingDaily = false; render();
+}
+async function setReview(ids, on) {
+  const level = reviewLevel();
+  if (!level || !writable() || !ids.length) return;
+  const patch = { [level + 'Review']: on ? { by: me().id, name: me().name, at: new Date().toISOString() } : null };
+  [S.live, S.open_, S.archive].forEach(m => ids.forEach(id => { if (m.has(id)) m.set(id, { ...m.get(id), ...patch }); }));
+  rebuild(); render();
+  if (S.demo) return;
+  try { await Promise.all(ids.map(id => S.db.doc('tasks/' + id).update(patch))); } catch (e) { writeError(e); return; }
+  if (ids.length > 1) toast(`تمت مراجعة ${ids.length} مهام.`);
+}
+async function addDept(name) {
+  const order = activeDepts().reduce((n, d) => Math.max(n, d.order || 0), 0) + 1;
+  const body = { name, order, active: true };
+  if (S.demo) { S.departments.push({ id: 'n' + Date.now(), ...body }); render(); return; }
+  try { await S.db.collection('departments').doc().set(body); } catch (e) { writeError(e); }
+}
+async function patchDept(id, patch) {
+  if (S.demo) { Object.assign(S.departments.find(d => d.id === id), patch); render(); return; }
+  try { await S.db.doc('departments/' + id).update(patch); } catch (e) { writeError(e); }
+}
+async function patchMember(id, patch) {
+  if (S.demo) { const e = S.team.find(x => x.id === id); Object.assign(e, patch); render(); return; }
+  try { await S.db.doc('team/' + id).update(patch); } catch (e) { writeError(e); }
+}
+
+/* ---------- Older data, loaded when someone navigates back ---------- */
+async function ensureMonth(m) {
+  if (S.demo || !S.db || S.loadedMonths.has(m)) return;
+  if (m >= monthOf(windowStart) && !S.liveFull) return;
+  S.loadedMonths.add(m);
+  const from = m + '-01', to = m + '-31';
+  try {
+    const col = S.db.collection('tasks');
+    const [a, b] = await Promise.all([
+      col.where('dueDate', '>=', from).where('dueDate', '<=', to).limit(1000).get(),
+      col.where('doneDate', '>=', from).where('doneDate', '<=', to).limit(1000).get(),
+    ]);
+    [...a.docs, ...b.docs].forEach(d => S.archive.set(d.id, { id: d.id, ...d.data() }));
+    rebuild(); render();
+  } catch { S.loadedMonths.delete(m); toast('تعذر تحميل بيانات الفترة السابقة. حاول مرة ثانية.'); }
+}
+
+/* ---------- Events ---------- */
+const actions = {
+  tab(el) { S.tab = el.dataset.tab; S.empId = null; S.dept = null; S.stat = null; },
+  'open-emp'(el) { S.empId = el.dataset.id; S.tab = 'today'; window.scrollTo(0, 0); },
+  'open-dept'(el) { S.dept = el.dataset.id; S.empId = null; S.stat = null; window.scrollTo(0, 0); },
+  'open-stat'(el) { S.stat = { kind: el.dataset.kind, dept: S.dept }; S.empId = null; window.scrollTo(0, 0); },
+  back() { if (S.empId) S.empId = null; else if (S.stat) S.stat = null; else S.dept = null; },
+  'demo-role'(el) { S.demoRole = el.dataset.role; S.tab = 'today'; S.empId = null; S.dept = null; S.stat = null; S.reportDept = ''; },
+  'ask-remove-dept'(el) { S.confirm = 'rm-dept:' + el.dataset.id; return 'keep'; },
+  'remove-dept'(el) { patchDept(el.dataset.id, { active: false }); },
+  week(el) { S.week = addDays(S.week, Number(el.dataset.delta)); ensureMonth(monthOf(S.week)); ensureMonth(monthOf(addDays(S.week, 6))); },
+  month(el) { S.month = addMonths(S.month, Number(el.dataset.delta)); ensureMonth(S.month); },
+  'daily-day'(el) { const d = addDays(S.dailyDate, Number(el.dataset.delta)); S.dailyDate = d > today() ? today() : d; },
+  'rev-day'(el) { const d = addDays(S.revDate, Number(el.dataset.delta)); S.revDate = d > today() ? today() : d; ensureMonth(monthOf(S.revDate)); },
+  review(el) { const t = S.tasks.find(x => x.id === el.dataset.id); if (t) setReview([t.id], !t[reviewLevel() + 'Review']); },
+  'review-all'(el) { setReview(el.dataset.ids.split(','), true); },
+  'toggle-done'(el) {
+    const t = S.tasks.find(x => x.id === el.dataset.id);
+    if (t.status === 'done') patchTask(t.id, { status: 'todo', doneDate: null, headReview: null, gmReview: null }, 'تمت إعادة فتح المهمة');
+    else patchTask(t.id, { status: 'done', doneDate: today(), note: null, returned: null }, 'تم تعليم المهمة منجزة');
+  },
+  report(el) {
+    const input = document.getElementById('report-date-' + el.dataset.id);
+    const date = input && input.value && input.value <= today() ? input.value : today();
+    ensureMonth(monthOf(date));
+    downloadReport(el.dataset.id, el.dataset.kind, date);
+    return 'keep';
+  },
+  'ask-return'(el) { S.returning = el.dataset.id; },
+  'cancel-return'() { S.returning = null; },
+  start(el) { patchTask(el.dataset.id, { status: 'doing', note: null }, 'تم تغيير المهمة إلى قيد التنفيذ'); },
+  pause(el) { patchTask(el.dataset.id, { status: 'todo' }, 'تم إيقاف المهمة'); },
+  'assign-to'(el) { S.assignTo = el.dataset.id; S.tab = 'send'; S.empId = null; },
+  'retry-email'(el) { const t = S.tasks.find(x => x.id === el.dataset.id); if (t) emailTask(t); },
+  block(el) { S.blocking = el.dataset.id; },
+  'cancel-block'() { S.blocking = null; },
+  'ask-delete'(el) { S.confirm = 'del:' + el.dataset.id; return 'keep'; },
+  delete(el) { deleteTask(el.dataset.id); },
+  'ask-remove'(el) { S.confirm = 'rm:' + el.dataset.id; return 'keep'; },
+  'remove-member'(el) { patchMember(el.dataset.id, { active: false }); },
+  unlink(el) { patchMember(el.dataset.id, { userId: null }); },
+  watch() { S.watch = true; storage.set('pm_watch', '1'); },
+  'demo-on'() { enterDemo(); },
+  'demo-off'() { S.demo = false; S.team = S.realTeam || []; S.live = S.realLive || new Map(); S.contacts = S.realContacts || new Map(); S.departments = S.realDepartments || []; S.daily = S.realDaily || new Map(); S.tab = 'today'; S.dept = null; S.empId = null; S.stat = null; rebuild(); },
+};
+document.addEventListener('change', ev => {
+  const data = ev.target.dataset || {};
+  if (data.roleFor) patchMember(data.roleFor, { role: ev.target.value });
+  if (data.deptFor) patchMember(data.deptFor, { deptId: ev.target.value });
+  if (data.reportFilter) { S.reportDept = ev.target.value; render(); }
+  if (data.demoAs) { S.demoMe = ev.target.value; S.tab = 'today'; S.dept = null; S.empId = null; S.stat = null; S.revDate = today(); render(); }
+  if (data.trialAs) { S.uid = null; S.localEmp = ev.target.value || null; storage.set('pm_me', S.localEmp); S.tab = 'today'; S.dept = null; S.empId = null; S.stat = null; render(); }
+});
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const keep = actions[el.dataset.act](el);
+  if (keep !== 'keep') S.confirm = null;
+  render();
+});
+document.addEventListener('toggle', ev => {
+  const key = ev.target.dataset && ev.target.dataset.key;
+  if (!key) return;
+  if (ev.target.open) S.openDetails.add(key); else S.openDetails.delete(key);
+}, true);
+document.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const form = ev.target, kind = form.dataset.form;
+  if (kind === 'task') {
+    const emp = form.dataset.emp;
+    const titleEl = document.getElementById('task-title-' + emp);
+    const title = titleEl.value.trim();
+    if (!title) return;
+    const cadence = document.getElementById('task-cadence-' + emp).value;
+    const project = document.getElementById('task-project-' + emp).value.trim();
+    titleEl.value = '';
+    createTask({ employeeId: emp, title, project, cadence, dueDate: cadence === 'week' ? weekDue() : today() });
+  } else if (kind === 'return') {
+    const id = form.dataset.id;
+    returnTask(id, document.getElementById('return-' + id).value.trim());
+  } else if (kind === 'block') {
+    const id = form.dataset.id;
+    const note = document.getElementById('block-' + id).value.trim();
+    S.blocking = null;
+    patchTask(id, { status: 'blocked', note }, 'تم تعليم المهمة متعطلة');
+    render();
+  } else if (kind === 'member') {
+    const get = k => document.getElementById('member-' + k);
+    const name = get('name').value.trim();
+    if (!name) return;
+    const data = { name, title: get('title').value.trim(), role: get('role').value, deptId: get('dept').value };
+    const contact = { email: get('email').value.trim(), phone: get('phone').value.trim() };
+    ['name', 'title', 'email', 'phone'].forEach(k => { get(k).value = ''; });
+    get('role').value = 'employee';
+    addMember(data, contact);
+  } else if (kind === 'dept-add') {
+    const el = document.getElementById('dept-new');
+    const name = el.value.trim();
+    if (!name) return;
+    el.value = '';
+    addDept(name);
+  } else if (kind === 'dept-rename') {
+    const id = form.dataset.id;
+    const name = document.getElementById('dept-name-' + id).value.trim();
+    if (name) { patchDept(id, { name }); toast('تم حفظ اسم القسم.'); }
+  } else if (kind === 'contact') {
+    const id = form.dataset.id;
+    saveContact(id, { email: document.getElementById('contact-email-' + id).value.trim(), phone: document.getElementById('contact-phone-' + id).value.trim() });
+    toast('تم حفظ بيانات التواصل.');
+  } else if (kind === 'assign') {
+    if (!canAssign()) return;
+    const get = k => document.getElementById('assign-' + k);
+    const employeeId = get('emp').value, title = get('title').value.trim();
+    if (!employeeId || !title) return;
+    const data = { employeeId, title, project: get('project').value.trim(), details: get('details').value.trim(), dueDate: get('due').value || today() };
+    ['title', 'details'].forEach(k => { get(k).value = ''; });
+    assignTask(data);
+  } else if (kind === 'daily') {
+    sendDaily(document.getElementById('daily-note').value.trim());
+  } else if (kind === 'pick') {
+    const id = document.getElementById('pick-emp').value;
+    if (!id) return;
+    S.localEmp = id; storage.set('pm_me', id);
+    if (S.uid) patchMember(id, { userId: S.uid });
+    S.tab = 'today'; S.dept = null; S.empId = null;
+    render();
+  }
+});
+
+/* ---------- Example data, in memory only ---------- */
+function enterDemo() {
+  S.realTeam = S.team; S.realLive = S.live; S.realContacts = S.contacts; S.realDepartments = S.departments; S.realDaily = S.daily;
+  S.demo = true;
+  S.daily = new Map();
+  S.contacts = new Map();
+  S.tab = 'today'; S.dept = null; S.empId = null;
+  S.departments = [{ id: 'dp', name: 'إدارة المشاريع', order: 1, active: true }, { id: 'dm', name: 'التسويق', order: 2, active: true }, { id: 'df', name: 'المالية', order: 3, active: true }];
+  S.team = [
+    ['d0', 'موظف ١', 'مدير مشروع', 'dp', 'employee'], ['d1', 'موظف ٢', 'مهندس تخطيط', 'dp', 'employee'], ['d2', 'موظف ٣', 'منسق مشروع', 'dp', 'employee'],
+    ['d6', 'مسؤول المشاريع', 'مدير إدارة المشاريع', 'dp', 'head'],
+    ['d3', 'مسؤول التسويق', 'مدير التسويق', 'dm', 'head'], ['d4', 'موظف ٤', 'أخصائي حملات', 'dm', 'employee'],
+    ['d5', 'مسؤول المالية', 'مدير المالية', 'df', 'head'],
+    ['d7', 'المدير العام', 'المدير العام', '', 'gm'], ['d8', 'الموارد البشرية', 'أخصائي موارد بشرية', '', 'hr'],
+  ].map(([id, name, title, deptId, role], order) => ({ id, name, title, deptId, role, order, active: true }));
+  const pool = ['تحديث الجدول الزمني', 'مراجعة مستخلص المقاول', 'إعداد محضر اجتماع التنسيق', 'متابعة طلب اعتماد مواد', 'تحديث سجل المخاطر', 'زيارة الموقع ومتابعة التقدم', 'مراجعة أمر تغيير', 'تحديث تقرير التكاليف'];
+  const projects = ['مشروع أ', 'مشروع ب', 'مشروع ج'];
+  let seed = 7; const rnd = n => { seed = (seed * 16807) % 2147483647; return seed % n; };
+  const t = today(), map = new Map(); let n = 0;
+  const put = o => { const id = 'x' + (++n); map.set(id, { id, updatedAt: new Date(Math.min(Date.now(), parse(o.doneDate || o.dueDate).getTime() + 36e6)).toISOString(), note: null, doneDate: null, ...o }); };
+  workers().forEach((e, i) => {
+    for (let w = -5; w <= 0; w++) {
+      const sun = addDays(weekStart(t), w * 7);
+      for (let k = 0; k < 2; k++) {
+        const due = addDays(sun, 4);
+        if (w === 0) put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'week', dueDate: due, status: k ? 'todo' : 'doing' });
+        else put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'week', dueDate: due, status: 'done', doneDate: rnd(5) ? due : addDays(due, 2) });
+      }
+      for (let d = 0; d < 5; d++) {
+        const day = addDays(sun, d);
+        if (day >= t) continue;
+        for (let k = 0; k < 2 + rnd(2); k++) put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'day', dueDate: day, status: 'done', doneDate: rnd(6) ? day : addDays(day, 1) });
+      }
+    }
+    put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'day', dueDate: t, status: 'doing' });
+    put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'day', dueDate: t, status: 'done', doneDate: t, updatedAt: new Date().toISOString() });
+    put({ employeeId: e.id, title: pool[rnd(8)], project: projects[rnd(3)], cadence: 'day', dueDate: t, status: 'todo' });
+  });
+  put({ employeeId: 'd2', title: 'اعتماد مخططات الدور الأرضي', project: 'مشروع ب', cadence: 'week', dueDate: addDays(weekStart(t), 4), status: 'blocked', note: 'بانتظار رد الاستشاري' });
+  put({ employeeId: 'd4', title: 'رفع تقرير الموقع', project: 'مشروع أ', cadence: 'day', dueDate: addDays(t, -2), status: 'todo' });
+  S.live = map; rebuild();
+}
+
+/* ---------- Open demo: a snapshot of the trial data, kept in memory only ---------- */
+const SNAPSHOT = {"departments":[{"active":true,"name":"إدارة الاستوديو والتصميم","order":3,"id":"dept-design"},{"active":true,"name":"الإدارة العامة","order":1,"id":"dept-hr"},{"active":true,"name":"إدارة التشغيل","order":5,"id":"dept-ops"},{"active":true,"name":"إدارة المشاريع","order":2,"id":"dept-pm"},{"active":true,"name":"إدارة المبيعات","order":4,"id":"dept-sales"}],"tasks":[{"cadence":"day","createdAt":"2026-11-08T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":"2026-11-08","dueDate":"2026-11-08","employeeId":"emp-pm-head","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"اجتماع متابعة أسبوعي مع فريق المشاريع","updatedAt":"2026-11-08T11:00:00.000Z","updatedBy":"emp-pm-head","id":"pmt-01"},{"cadence":"day","createdAt":"2026-11-10T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":"2026-11-10","dueDate":"2026-11-10","employeeId":"emp-pm-head","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"زيارة موقع مجمع الواحة ومتابعة التقدم","updatedAt":"2026-11-10T12:00:00.000Z","updatedBy":"emp-pm-head","id":"pmt-02"},{"cadence":"day","createdAt":"2026-11-11T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":"2026-11-11","dueDate":"2026-11-11","employeeId":"emp-pm-head","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"اعتماد عرض تسعير مكاتب النخبة","updatedAt":"2026-11-11T10:30:00.000Z","updatedBy":"emp-pm-head","id":"pmt-03"},{"cadence":"day","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":"2026-11-12","dueDate":"2026-11-12","employeeId":"emp-pm-head","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"اجتماع مع العميل لمراجعة الجدول الزمني","updatedAt":"2026-11-12T11:30:00.000Z","updatedBy":"emp-pm-head","id":"pmt-04"},{"cadence":"day","createdAt":"2026-11-08T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":"2026-11-08","dueDate":"2026-11-08","employeeId":"emp-pm-7","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-08T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"زيارة ميدانية لفحص جودة التشطيبات","updatedAt":"2026-11-08T12:00:00.000Z","updatedBy":"emp-pm-7","id":"pmt-05"},{"cadence":"day","createdAt":"2026-11-09T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":"2026-11-09","dueDate":"2026-11-09","employeeId":"emp-pm-7","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-09T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"فحص عينات الأرضيات قبل التركيب","updatedAt":"2026-11-09T10:00:00.000Z","updatedBy":"emp-pm-7","id":"pmt-06"},{"cadence":"day","createdAt":"2026-11-11T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":"2026-11-12","dueDate":"2026-11-11","employeeId":"emp-pm-7","headReview":{"at":"2026-11-12T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"زيارة ميدانية لاستلام أعمال الدهانات","updatedAt":"2026-11-12T09:30:00.000Z","updatedBy":"emp-pm-7","id":"pmt-07"},{"cadence":"day","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":"2026-11-12","dueDate":"2026-11-12","employeeId":"emp-pm-7","headReview":{"at":"2026-11-12T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"مراجعة قائمة الملاحظات مع المقاول","updatedAt":"2026-11-12T12:30:00.000Z","updatedBy":"emp-pm-7","id":"pmt-08"},{"cadence":"day","createdAt":"2026-11-08T05:30:00.000Z","createdBy":"emp-pm-2","details":"يشمل أعمال الأجنحة والإضاءة","doneDate":"2026-11-08","dueDate":"2026-11-08","employeeId":"emp-pm-2","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-08T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"عرض فني وتسعير لمشروع معرض الرياض","updatedAt":"2026-11-08T13:00:00.000Z","updatedBy":"emp-pm-2","id":"pmt-09"},{"cadence":"day","createdAt":"2026-11-09T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":"2026-11-09","dueDate":"2026-11-09","employeeId":"emp-pm-2","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-09T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"تواصل مع العميل بخصوص الدفعة الثانية","updatedAt":"2026-11-09T09:00:00.000Z","updatedBy":"emp-pm-2","id":"pmt-10"},{"cadence":"day","createdAt":"2026-11-10T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":"2026-11-10","dueDate":"2026-11-10","employeeId":"emp-pm-2","headReview":{"at":"2026-11-10T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"استقطاب موردين جدد لأعمال الإضاءة","updatedAt":"2026-11-10T12:00:00.000Z","updatedBy":"emp-pm-2","id":"pmt-11"},{"cadence":"day","createdAt":"2026-11-11T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":"2026-11-11","dueDate":"2026-11-11","employeeId":"emp-pm-2","headReview":{"at":"2026-11-11T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"اجتماع تنسيق مع فريق الاستوديو","updatedAt":"2026-11-11T08:30:00.000Z","updatedBy":"emp-pm-2","id":"pmt-12"},{"cadence":"day","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":"2026-11-12","dueDate":"2026-11-12","employeeId":"emp-pm-2","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"تحديث الجدول الزمني لمشروع النخبة","updatedAt":"2026-11-12T12:00:00.000Z","updatedBy":"emp-pm-2","id":"pmt-13"},{"cadence":"day","createdAt":"2026-11-08T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-08","dueDate":"2026-11-08","employeeId":"emp-pm-3","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-08T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"زيارة موقع معرض الرياض","updatedAt":"2026-11-08T11:30:00.000Z","updatedBy":"emp-pm-3","id":"pmt-14"},{"cadence":"day","createdAt":"2026-11-09T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-10","dueDate":"2026-11-09","employeeId":"emp-pm-3","headReview":{"at":"2026-11-10T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"إعداد تسعير أعمال النجارة","updatedAt":"2026-11-10T10:00:00.000Z","updatedBy":"emp-pm-3","id":"pmt-15"},{"cadence":"day","createdAt":"2026-11-10T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-10","dueDate":"2026-11-10","employeeId":"emp-pm-3","headReview":{"at":"2026-11-10T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"استقطاب مورد للأثاث المكتبي","updatedAt":"2026-11-10T13:00:00.000Z","updatedBy":"emp-pm-3","id":"pmt-16"},{"cadence":"day","createdAt":"2026-11-11T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-11","dueDate":"2026-11-11","employeeId":"emp-pm-3","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"اجتماع مع المقاول الرئيسي","updatedAt":"2026-11-11T09:30:00.000Z","updatedBy":"emp-pm-3","id":"pmt-17"},{"cadence":"day","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-12","dueDate":"2026-11-12","employeeId":"emp-pm-3","note":null,"project":"تجربة - معرض الرياض للديكور","status":"done","title":"إعداد عرض فني لمشروع جديد","updatedAt":"2026-11-12T13:00:00.000Z","updatedBy":"emp-pm-3","id":"pmt-18"},{"cadence":"day","createdAt":"2026-11-08T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-08","dueDate":"2026-11-08","employeeId":"emp-pm-6","gmReview":{"at":"2026-11-15T07:00:00.000Z","by":"emp-gm","name":"سمية عبدالله"},"headReview":{"at":"2026-11-08T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"اجتماع انطلاق مشروع مكاتب النخبة","updatedAt":"2026-11-08T09:00:00.000Z","updatedBy":"emp-pm-6","id":"pmt-19"},{"cadence":"day","createdAt":"2026-11-09T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-09","dueDate":"2026-11-09","employeeId":"emp-pm-6","headReview":{"at":"2026-11-09T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"تقييم موردي الزجاج واختيار الأنسب","updatedAt":"2026-11-09T12:30:00.000Z","updatedBy":"emp-pm-6","id":"pmt-20"},{"cadence":"day","createdAt":"2026-11-10T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-10","dueDate":"2026-11-10","employeeId":"emp-pm-6","headReview":{"at":"2026-11-10T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"إعداد محضر زيارة الموقع","updatedAt":"2026-11-10T11:00:00.000Z","updatedBy":"emp-pm-6","id":"pmt-21"},{"cadence":"day","createdAt":"2026-11-11T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-12","dueDate":"2026-11-11","employeeId":"emp-pm-6","headReview":{"at":"2026-11-12T14:00:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري"},"note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"عرض تسعير لأعمال الكهرباء","updatedAt":"2026-11-12T10:00:00.000Z","updatedBy":"emp-pm-6","id":"pmt-22"},{"cadence":"day","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-12","dueDate":"2026-11-12","employeeId":"emp-pm-6","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"رفع تقرير الإنجاز الأسبوعي للعميل","updatedAt":"2026-11-12T13:30:00.000Z","updatedBy":"emp-pm-6","id":"pmt-23"},{"cadence":"day","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":"2026-11-15","dueDate":"2026-11-15","employeeId":"emp-pm-head","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"اجتماع متابعة أسبوعي مع فريق المشاريع","updatedAt":"2026-11-15T09:00:00.000Z","updatedBy":"emp-pm-head","id":"pmt-24"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-head","doneDate":null,"dueDate":"2026-11-18","employeeId":"emp-pm-head","note":null,"project":"تجربة - معرض الرياض للديكور","status":"doing","title":"مراجعة عروض الموردين لمعرض الرياض","updatedAt":"2026-11-16T07:00:00.000Z","updatedBy":"emp-pm-head","id":"pmt-25"},{"cadence":"day","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":"2026-11-15","dueDate":"2026-11-15","employeeId":"emp-pm-7","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"زيارة ميدانية لفحص أعمال السباكة","updatedAt":"2026-11-15T11:00:00.000Z","updatedBy":"emp-pm-7","id":"pmt-26"},{"cadence":"day","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":null,"dueDate":"2026-11-16","employeeId":"emp-pm-7","note":null,"project":"تجربة - مجمع الواحة التجاري","returned":{"at":"2026-11-16T07:30:00.000Z","by":"emp-pm-head","name":"عبدالعزيز الشهري","reason":"ناقص صور الملاحظات وتوقيع المقاول"},"status":"doing","title":"إعداد تقرير ضبط الجودة الأسبوعي","updatedAt":"2026-11-16T07:30:00.000Z","updatedBy":"emp-pm-head","id":"pmt-27"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-7","doneDate":null,"dueDate":"2026-11-18","employeeId":"emp-pm-7","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"todo","title":"فحص جودة أعمال الجبس","updatedAt":"2026-11-15T05:30:00.000Z","updatedBy":"emp-pm-7","id":"pmt-28"},{"cadence":"day","createdAt":"2026-11-16T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":"2026-11-16","dueDate":"2026-11-16","employeeId":"emp-pm-2","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"done","title":"عرض فني وتسعير لمكاتب الفرع الثاني","updatedAt":"2026-11-16T08:30:00.000Z","updatedBy":"emp-pm-2","id":"pmt-29"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":null,"dueDate":"2026-11-17","employeeId":"emp-pm-2","note":null,"project":"تجربة - معرض الرياض للديكور","status":"doing","title":"اجتماع مع العميل لاعتماد الألوان","updatedAt":"2026-11-16T07:00:00.000Z","updatedBy":"emp-pm-2","id":"pmt-30"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-2","doneDate":null,"dueDate":"2026-11-19","employeeId":"emp-pm-2","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"todo","title":"تواصل مع العميل لتأكيد موعد التسليم","updatedAt":"2026-11-15T05:30:00.000Z","updatedBy":"emp-pm-2","id":"pmt-31"},{"cadence":"day","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":"2026-11-15","dueDate":"2026-11-15","employeeId":"emp-pm-3","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"زيارة موقع مجمع الواحة","updatedAt":"2026-11-15T12:00:00.000Z","updatedBy":"emp-pm-3","id":"pmt-32"},{"cadence":"day","createdAt":"2026-11-10T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":null,"dueDate":"2026-11-12","employeeId":"emp-pm-3","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"todo","title":"استلام عروض أسعار التكييف","updatedAt":"2026-11-10T05:30:00.000Z","updatedBy":"emp-pm-3","id":"pmt-33"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-3","doneDate":null,"dueDate":"2026-11-18","employeeId":"emp-pm-3","note":null,"project":"تجربة - معرض الرياض للديكور","status":"doing","title":"استقطاب مورد لأعمال الحديد","updatedAt":"2026-11-16T07:00:00.000Z","updatedBy":"emp-pm-3","id":"pmt-34"},{"cadence":"day","createdAt":"2026-11-16T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":"2026-11-16","dueDate":"2026-11-16","employeeId":"emp-pm-6","note":null,"project":"تجربة - مجمع الواحة التجاري","status":"done","title":"اجتماع تنسيق مع المقاول","updatedAt":"2026-11-16T09:00:00.000Z","updatedBy":"emp-pm-6","id":"pmt-35"},{"cadence":"week","createdAt":"2026-11-12T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":null,"dueDate":"2026-11-15","employeeId":"emp-pm-6","note":"بانتظار اعتماد العينة من العميل","project":"تجربة - مكاتب شركة النخبة","status":"blocked","title":"توريد الزجاج للموقع","updatedAt":"2026-11-15T08:00:00.000Z","updatedBy":"emp-pm-6","id":"pmt-36"},{"cadence":"week","createdAt":"2026-11-15T05:30:00.000Z","createdBy":"emp-pm-6","doneDate":null,"dueDate":"2026-11-19","employeeId":"emp-pm-6","note":null,"project":"تجربة - مكاتب شركة النخبة","status":"todo","title":"تحديث خطة المشروع","updatedAt":"2026-11-15T05:30:00.000Z","updatedBy":"emp-pm-6","id":"pmt-37"}],"team":[{"active":true,"deptId":"dept-design","name":"خالد الماوري","nameEn":"Khalid Almaweri","order":13,"role":"employee","title":"مصمم جرافيكس أول","titleEn":"Senior Graphic Designer","userId":null,"id":"emp-design-1"},{"active":true,"deptId":"dept-design","name":"ساره الحبشي","nameEn":"Sara Alhabshi","order":12,"role":"employee","title":"مصمم جرافيكس","titleEn":"Graphic Designer","userId":null,"id":"emp-design-2"},{"active":true,"deptId":"dept-design","name":"عبدالرحمن وسيم","nameEn":"Abdelrhman Wassim","order":11,"role":"employee","title":"مصمم ثلاثي الأبعاد أول","titleEn":"Senior 3D Artist","userId":null,"id":"emp-design-3"},{"active":true,"deptId":"dept-design","name":"أحمد صالح","nameEn":"Ahmed Saleh","order":10,"role":"employee","title":"مصمم جرافيكس أول","titleEn":"Senior Graphic Designer","userId":null,"id":"emp-design-4"},{"active":true,"deptId":"dept-design","name":"أحمد أنور","nameEn":"Ahmed Anwar","order":14,"role":"employee","title":"مصمم ثلاثي الأبعاد","titleEn":"3D Artist","userId":null,"id":"emp-design-5"},{"active":true,"deptId":"dept-design","name":"نسيب جميل","nameEn":"Naseeb Jameel","order":9,"role":"head","title":"قائد فريق التصميم","titleEn":"Design Team Leader","userId":null,"id":"emp-design-head"},{"active":true,"deptId":"dept-hr","name":"محمد حسين","nameEn":"Mohammed Hussein","order":3,"role":"employee","title":"محاسب","titleEn":"Accountant","userId":null,"id":"emp-finance-head"},{"active":true,"deptId":"","name":"سمية عبدالله","nameEn":"Somaiah Abdullah","order":1,"role":"gm","title":"المدير التنفيذي","titleEn":"Chief Executive Officer","userId":null,"id":"emp-gm"},{"active":true,"deptId":"dept-hr","name":"بشاير الدوسري","nameEn":"Bashayr Aldawsari","order":2,"role":"hr","title":"أخصائي الموارد البشرية","titleEn":"HR Specialist","userId":null,"id":"emp-hr-1"},{"active":true,"deptId":"dept-ops","name":"محمد حسن","nameEn":"Mohammed Hassan","order":21,"role":"employee","title":"منسق عمليات","titleEn":"Operations Coordinator","userId":null,"id":"emp-ops-2"},{"active":true,"deptId":"dept-ops","name":"مشاري السحيباني","nameEn":"Mishari Alsuhaibani","order":19,"role":"head","title":"مدير التشغيل","titleEn":"Operations Manager","userId":null,"id":"emp-ops-head"},{"active":true,"deptId":"dept-pm","name":"عبدالعزيز الغليقة","nameEn":"Abdulaziz Alghulayqah","order":6,"role":"employee","title":"منسق مشاريع","titleEn":"Project Coordinator","userId":null,"id":"emp-pm-2"},{"active":true,"deptId":"dept-pm","name":"فيصل الفهيد","nameEn":"Faisal Al Fihaid","order":7,"role":"employee","title":"منسق مشاريع","titleEn":"Project Coordinator","userId":null,"id":"emp-pm-3"},{"active":true,"deptId":"dept-ops","name":"عماد الخير","nameEn":"Emad Al Khair","order":20,"role":"employee","title":"مسؤول قسم تقنية المعلومات","titleEn":"IT Department Officer","userId":null,"id":"emp-pm-5"},{"active":true,"deptId":"dept-pm","name":"محمود الضاني","nameEn":"Mahmoud Eldani","order":8,"role":"employee","title":"اخصائي مشاريع","titleEn":"Project Specialist","userId":null,"id":"emp-pm-6"},{"active":true,"deptId":"dept-pm","name":"بثينة البخيتي","nameEn":"Buthaina Rashad","order":5,"role":"employee","title":"اخصائي ضبط الجودة","titleEn":"Quality Control Specialist","userId":null,"id":"emp-pm-7"},{"active":true,"deptId":"dept-pm","name":"عبدالعزيز الشهري","nameEn":"Abdulaziz Alshehri","order":4,"role":"head","title":"نائب مدير إدارة المشاريع","titleEn":"Acting Project Management Director","userId":null,"id":"emp-pm-head"},{"active":true,"deptId":"dept-sales","name":"غالية قرادي","nameEn":"Ghaliah Qarradi","order":18,"role":"employee","title":"مُنسق حسابات العُملاء","titleEn":"Account Coordinator","userId":null,"id":"emp-sales-1"},{"active":true,"deptId":"dept-sales","name":"جواهر النصار","nameEn":"Jawahir Alnassar","order":17,"role":"employee","title":"مُنسق حسابات العُملاء","titleEn":"Account Coordinator","userId":null,"id":"emp-sales-2"},{"active":true,"deptId":"dept-sales","name":"حنان عبدالله","nameEn":"Hanan Abdullah","order":16,"role":"employee","title":"مختص حسابات العُملاء","titleEn":"Account Specialist","userId":null,"id":"emp-sales-3"},{"active":true,"deptId":"dept-sales","name":"نورة المسلط","nameEn":"Nourh Almuslat","order":15,"role":"head","title":"مدير حسابات أول","titleEn":"Senior Account Manager","userId":null,"id":"emp-sales-head"},{"active":true,"deptId":"dept-ops","name":"يوسف العمودي","nameEn":"Yousef Alamoudi","order":22,"role":"employee","title":"مسؤول الإنتاج","titleEn":"Production Officer","userId":null,"id":"emp-yousef"}]};
+
+function enterSnapshot() {
+  S.demo = true; S.demoMe = 'emp-gm';
+  S.daily = new Map(); S.contacts = new Map();
+  S.departments = SNAPSHOT.departments.map(d => ({ ...d }));
+  S.team = SNAPSHOT.team.map(e => ({ ...e }));
+  // Shift the dates so the snapshot's full week is always last week, whenever the page is opened.
+  const shift = daysBetween(weekStart('2026-11-16'), weekStart(today()));
+  const day = s => (s ? addDays(s, shift) : s);
+  const at = s => (s ? new Date(new Date(s).getTime() + shift * 864e5).toISOString() : s);
+  const stamp = r => (r ? { ...r, at: at(r.at) } : r);
+  const t = today(), map = new Map();
+  SNAPSHOT.tasks.forEach(x => {
+    const y = { ...x, dueDate: day(x.dueDate), doneDate: day(x.doneDate), createdAt: at(x.createdAt), updatedAt: at(x.updatedAt), headReview: stamp(x.headReview), gmReview: stamp(x.gmReview), returned: stamp(x.returned) };
+    if (y.doneDate && y.doneDate > t) Object.assign(y, { status: 'doing', doneDate: null, headReview: null, gmReview: null });
+    map.set(y.id, y);
+  });
+  S.live = map; rebuild();
+}
+
+/* ---------- Boot ---------- */
+(async function boot() {
+  document.documentElement.lang = 'ar';
+  const c = window.claude;
+  S.dlCap = c && c.use ? c.use('downloads') : null;
+  enterSnapshot(); render(); return;
+  const [db, user, mcp] = c && c.use ? await Promise.all([c.use('db'), c.use('user'), c.use('mcp')]) : [null, null, null];
+  if (!db) { enterDemo(); render(); return; }
+  S.db = db; S.mcp = mcp;
+  if (user) {
+    S.uid = await user.id();
+    S.isOwner = await user.isOwner();
+    const can = await user.can('data.write');
+    S.canWrite = can !== false;
+  } else {
+    S.canWrite = true;
+  }
+  const timer = setTimeout(() => { S.unreachable = true; render(); }, 10000);
+  const settle = snap => { if (!snap.metadata.fromCache) { clearTimeout(timer); S.unreachable = false; } };
+  const fail = e => { clearTimeout(timer); if (e.code !== 'revoked') { S.unreachable = true; render(); } };
+  db.collection('team').onSnapshot(snap => {
+    const team = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    settle(snap); S.ready = true;
+    if (S.demo) S.realTeam = team; else S.team = team;
+    render();
+  }, fail);
+  db.collection('departments').onSnapshot(snap => {
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (S.demo) { S.realDepartments = list; return; }
+    S.departments = list; render();
+  }, fail);
+  db.collection('contacts').onSnapshot(snap => {
+    const map = new Map(snap.docs.map(d => [d.id, d.data()]));
+    if (S.demo) { S.realContacts = map; return; }
+    S.contacts = map; render();
+  }, () => {});
+  db.collection('tasks').where('dueDate', '>=', windowStart).orderBy('dueDate', 'desc').limit(1000).onSnapshot(snap => {
+    const map = new Map(snap.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
+    settle(snap);
+    S.liveFull = snap.size >= 1000;
+    if (S.demo) { S.realLive = map; return; }
+    S.live = map; rebuild(); render();
+    if (S.liveFull) ensureMonth(S.month);
+  }, fail);
+  db.collection('tasks').where('status', '!=', 'done').limit(500).onSnapshot(snap => {
+    S.open_ = new Map(snap.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
+    if (S.demo) return;
+    rebuild(); render();
+  }, fail);
+  db.collection('dailyReports').where('date', '>=', windowStart).orderBy('date', 'desc').limit(500).onSnapshot(snap => {
+    const map = new Map(snap.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
+    if (S.demo) { S.realDaily = map; return; }
+    S.daily = map; render();
+  }, () => {});
+  ensureMonth(S.month);
+})();
+</script>
+</body></html>
